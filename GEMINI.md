@@ -38,5 +38,5 @@ If a post needs an embedded image or other object, those assets are stored in `a
 
 This is a GitHub Pages site that uses Jekyll.
 
-When a git commit is pushed to origin/master, the site will automatically be updated.
+When a git commit is pushed to origin/main, the site will automatically be updated.
 
