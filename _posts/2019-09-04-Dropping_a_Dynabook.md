@@ -22,36 +22,34 @@ that a [free-fall calculator](https://keisan.casio.com/exec/system/1231475371)
 claims that it would take over 12 seconds for the Dynabook to hit the Yosemite
 Valley floor.
 
-![Dropped Dynabook Comic](/assets/posts/2019-09-04-Dropping_a_Dynabook-droppedDynabook.png)
+> ![Dropped Dynabook Comic](/assets/posts/2019-09-04-Dropping_a_Dynabook-droppedDynabook.png)
+>
+> `T+00.000` Dynabook accidentally dropped from top of Half Dome.
+>
+> `T+00.016` Dynabook notices that:
+> * It can't sense its user.
+> * It is in zero gravity.
+> * There is a 200 MPH wind from below.
+>
+> Dynabook concludes that it is falling:
+> * Turns off the display to save memory.
+> * Opens a radio connection to El Capitan radio tower.
+> * Begins backing up the user's recent changes.
+>
+> `T+05.000` Dynabook hits a glancing blow to the side of Half Dome, breaking 3 of its 6 CPUs. The Dynabook reconfigures itself to continue working with the 3 remaining CPUs.
+>
+> `T+10.000` User data backup finishes.
+>
+> `T+11.000` Dynabook orders the user a replacement Dynabook.
+>
+> `T+12.000` Dynabook turns on an emergency locator beacon.
+>
+> `T+12.816` Dynabook smashes into the rocks at the bottom of Half Dome.
 
-T+00.000 Dynabook accidentally dropped from top of Half Dome.
+---
 
-T+00.016 Dynabook notices that
+## Forty Years Later: From Science Fiction to Science Fact
 
-* It can't sense its user.
-* It is in zero gravity.
-* There is a 200 MPH wind from below.
-
-Dynabook concludes that it is falling.
-
-* Turns off the display to save memory.
-* Opens a radio connection to El Capitan radio tower.
-* Begins backing up the user's recent changes.
-
-
-T+05.000 Dynabook hits a glancing blow to the side of Half Dome, breaking 3 of
-its 6 CPUs. The Dynabook reconfigures itself to continue working with the 3
-remaining CPUs.
-
-T+10.000 User data backup finishes.
-
-T+11.000 Dynabook orders the user a replacement Dynabook.
-
-T+12.000 Dynabook turns on an emergency locator beacon.
-
-T+12.816 Dynabook smashes into the rocks at the bottom of Half Dome.
-
---------=====--------
 
 When I first read this comic, probably a few years after it was created, it
 was total Science Fiction:
