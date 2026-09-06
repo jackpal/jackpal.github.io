@@ -1,6 +1,6 @@
 ---
 title: My open source in the age of LLMs
-description: ""
+description: "LLMs obsoleted my hobby open-source projects."
 date: 2026-09-05T23:30:30.845Z
 preview: ""
 tags: [open_source, llms]
