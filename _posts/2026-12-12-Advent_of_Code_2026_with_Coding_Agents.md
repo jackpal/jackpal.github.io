@@ -16,6 +16,14 @@ Four models were raced in parallel across two languages (Python 3.15 and Nightly
 
 All eight arms solved all 12 days (24 stars total). Across the final 96-run matrix (12 days × 8 arms, 184 solved puzzle parts), there were zero model escalations and almost no incorrect submissions.
 
+Three findings stood out:
+
+1. **Fast models writing Python dominated time-to-solution—even on the hardest days.** Python won fastest wall-clock solve time on all 12 days (272 s total for Sonnet 5.5 and 310 s for Hydrogen across the entire contest), because saving 15–30 seconds of code generation easily outweighed saving a few hundred milliseconds of program execution time.
+2. **Rust and deeper-thinking models traded generation speed for much faster programs.** Rust averaged 14 ms execution time vs. 405 ms in Python (up to 16.5× faster on compute-heavy days), while Gemini 4 Neon's extra reasoning produced Python solutions that ran more than 3× faster than Sonnet's or Hydrogen's Python.
+3. **Eliminating the agent tool loop made solving both fast and cheap.** Replacing open-ended shell tool loops with a deterministic host-side harness (fetch once, single-turn code generation, host-side testing and submission) let every arm finish all 12 days cleanly for **$0.68–$1.87** in total API token cost.
+
+![Time-to-solution vs. mean execution time across all 8 arms](/assets/posts/2026-12-12-aoc2026-solve-vs-runtime.svg)
+
 <!--more-->
 
 ## Minimizing Load on the Advent of Code Servers
@@ -68,8 +76,6 @@ Across the 12-day season, two consistent trade-offs appeared:
 | Claude Sonnet 5.5 (Med) | Rust | 596.2 s | 20.0 s | 13.9 ms | 149.0 ms | 25 |
 | Gemini 4 Neon (Low) | Rust | 634.8 s | 41.7 s | 12.6 ms | 135.0 ms | 23 |
 | Gemini 4 Neon (Low) | Python | 652.5 s | 43.1 s | **57.3 ms** | 0.0 ms | 23 |
-
-![Time-to-solution vs. mean execution time across all 8 arms](/assets/posts/2026-12-12-aoc2026-solve-vs-runtime.svg)
 
 ![Rust vs. Python median execution time by day](/assets/posts/2026-12-12-aoc2026-rust-vs-python-exec.svg)
 
