@@ -5,7 +5,7 @@ date: 2026-12-12 12:00:00
 tags: [advent_of_code, llms, python, rust, agents]
 ---
 
-This post summarizes what we learned from running automated coding agents across all 12 days of [Advent of Code 2026](https://adventofcode.com/2026), along with supporting benchmarks from earlier [Advent of Code](https://adventofcode.com/) seasons.
+This post summarizes what I learned from running automated coding agents across all 12 days of [Advent of Code 2026](https://adventofcode.com/2026), along with supporting benchmarks from earlier [Advent of Code](https://adventofcode.com/) seasons.
 
 Four models were raced in parallel across two languages (Python 3.15 and Nightly Rust), for eight model-language pairs per puzzle:
 
@@ -83,7 +83,7 @@ Taken together, the dominant strategy for **time-to-solution** was clear: **use 
 
 ## Historic Five-Language Benchmark
 
-Before the 2026 contest began, we also ran a matched five-language benchmark on 37 historic puzzles (all 25 days of 2015 and all 12 days of 2025, 185 matched runs using `gemini-4-neon-low`) comparing **Python**, **JavaScript (Bun)**, **Go**, **C++**, and **Rust**.
+Before the 2026 contest began, I also ran a matched five-language benchmark on 37 historic puzzles (all 25 days of 2015 and all 12 days of 2025, 185 matched runs using `gemini-4-neon-low`) comparing **Python**, **JavaScript (Bun)**, **Go**, **C++**, and **Rust**.
 
 | Language | Median Wall | Mean Wall | #1 Wins (of 37) | Mean Compile | Mean Exec |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -101,7 +101,7 @@ Two results stood out:
 
 ## Libraries Used in the Solutions
 
-We pre-installed a full scientific stack for Python (`numpy`, `scipy`, `networkx`, `z3`, `sympy`) and eight common crates for Rust (`rustc_hash`, `itertools`, `regex`, `num`, `petgraph`, `rayon`, `pathfinding`, `good_lp`), and listed them in the prompt.
+I pre-installed a full scientific stack for Python (`numpy`, `scipy`, `networkx`, `z3`, `sympy`) and eight common crates for Rust (`rustc_hash`, `itertools`, `regex`, `num`, `petgraph`, `rayon`, `pathfinding`, `good_lp`), and listed them in the prompt.
 
 In practice, the LLMs rarely needed third-party libraries because implementing the algorithms directly using standard libraries was straightforward. Across 2026, 19 of 23 Python solutions used only the standard library, and `rustc_hash` was the only external crate imported in Rust.
 
@@ -151,7 +151,7 @@ def solve(text: str) -> str:
 
 Early experiments with general-purpose agent loops showed that letting an LLM drive the shell directly wasted tens of seconds per puzzle on routine tool calls: reading files, writing files, running `pytest` or `cargo test`, re-reading stdout, and invoking a submit command.
 
-To eliminate that overhead, we built a deterministic host-side harness ("Turbo mode"):
+To eliminate that overhead, I built a deterministic host-side harness ("Turbo mode"):
 
 1. **Pre-warmed session:** About 8 seconds before unlock, the harness spawned a persistent `stream-json` CLI session for each arm and pre-warmed Cargo dependencies.
 2. **Single-turn no-tools code generation:** At unlock, the harness fetched the puzzle HTML and input once, converted the HTML to plain text, attached a compact input preview (full input if ≤ 2,500 chars, or head/tail plus structural diagnostics such as duplicate-key warnings), and sent a single prompt instructing the model **not** to call any tools.
