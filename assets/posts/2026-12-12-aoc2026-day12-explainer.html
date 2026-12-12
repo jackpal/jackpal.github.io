@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AoC 2026 Day 12 — Unfathomable Workshop</title>
+<style>
+  :root {
+    --bg: #fffff8;
+    --ink: #111111;
+    --muted: #555555;
+    --rule: #d9d4c7;
+    --green: #1e5631;
+    --red: #9b2226;
+    --blue: #2c4257;
+    --amber: #b07d1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.5rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.58;
+  }
+  article {
+    max-width: 1040px;
+    margin: 0 auto;
+    position: relative;
+  }
+  header, section, figure {
+    max-width: 60ch;
+  }
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-weight: normal;
+    font-size: 2.15rem;
+    line-height: 1.18;
+    margin: 0 0 0.35rem;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-style: italic;
+    margin: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.4rem;
+    margin: 2.4rem 0 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.25rem;
+  }
+  p {
+    margin: 0 0 1rem;
+  }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+  }
+  pre {
+    background: #f7f5eb;
+    border-left: 2px solid var(--rule);
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    line-height: 1.42;
+    margin: 1rem 0 1.4rem;
+  }
+  .sidenote-number {
+    counter-increment: sidenote-counter;
+  }
+  .sidenote-number::after {
+    content: counter(sidenote-counter);
+    font-size: 0.72rem;
+    vertical-align: super;
+    color: var(--red);
+    margin-left: 1px;
+  }
+  .sidenote, .marginnote {
+    float: right;
+    clear: right;
+    margin-right: -46%;
+    width: 38%;
+    font-size: 0.84rem;
+    line-height: 1.42;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    margin-bottom: 0.8rem;
+  }
+  body { counter-reset: sidenote-counter; }
+  figure {
+    max-width: 720px;
+    margin: 1.6rem 0 2rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  figcaption {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 0.55rem;
+  }
+  .stepper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--rule);
+    font-size: 0.9rem;
+  }
+  .stepper button {
+    background: #f5f2e6;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 0.28rem 0.65rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .stepper button:hover { background: #ebe6d5; }
+  .stepper .readout {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    color: var(--blue);
+    margin-left: auto;
+  }
+  .step-desc {
+    width: 100%;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-top: 0.2rem;
+  }
+  table {
+    width: 100%;
+    max-width: 720px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  th, td {
+    padding: 0.42rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+  th {
+    font-weight: normal;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin: 1rem 0 1.4rem;
+    font-size: 0.92rem;
+  }
+  .kpi strong {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: normal;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--red);
+  }
+  @media (max-width: 960px) {
+    .sidenote, .marginnote {
+      float: none;
+      margin-right: 0;
+      width: 100%;
+      display: block;
+      padding: 0.45rem 0.75rem;
+      border-left: 2px solid var(--rule);
+      margin: 0.5rem 0 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+<article>
+  <header>
+    <h1>Day 12: Unfathomable Workshop</h1>
+    <p class="subtitle">Advent of Code 2026 &middot; Hierarchical 4-Port Contraction on Fractal Grids</p>
+  </header>
+
+  <section>
+    <p>
+      Santa's receiving department sits at the far right edge of a fractal workshop built from
+      <code>36</code> named room templates, each <code>19&times;19</code>.
+      Starting from a single recursive instance of room <code>T</code>, the schematic requests
+      <strong>eight recursive expansions</strong> followed by one final mundane deployment—yielding
+      a square grid of <code>19<sup>10</sup> = 6,131,066,257,801</code> cells on a side.
+      <span class="sidenote-number"></span><span class="sidenote">
+        From 2025 onward, Advent of Code runs for 12 days: two parts on Days 1–11 and a single-part
+        finale on Day 12 (<code>part2_wall_clock_s: null</code>).
+      </span>
+      Any explicit BFS or A* over the expanded maze is impossible: the grid contains
+      <code>3.76 &times; 10<sup>25</sup></code> cells, yet our shortest path from the leftmost column
+      to the rightmost column takes <code>907,931,040,455,146</code> steps.
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong>36</strong>Room types (19&times;19)</div>
+      <div class="kpi"><strong>6,131,066,257,801</strong>Expanded side (19¹⁰)</div>
+      <div class="kpi"><strong>907,931,040,455,146</strong>Shortest L→R path</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Naive Pitfall &amp; Complexity Shift</h2>
+    <p>
+      With zero recursive expansions (Level 1), the example's <code>5&times;5</code> room <code>T</code>
+      expands to a modest <code>25&times;25</code> maze (<code>625</code> cells, solved in <code>40</code> steps),
+      and the real input's <code>19&times;19</code> room expands to <code>361&times;361</code> (<code>130,321</code> cells,
+      <code>1,216</code> steps).
+      <span class="sidenote-number"></span><span class="sidenote">
+        Even in the 5&times;5 worked example, 8 expansions produce a <code>5<sup>10</sup> = 9,765,625</code>-wide
+        grid (<code>9.54 &times; 10<sup>13</sup></code> cells) with an answer of <code>19,472,200</code>.
+      </span>
+      Each additional expansion multiplies the side length by <code>N</code> and the area by <code>N<sup>2</sup></code>.
+      Instead of materializing the grid, notice that every room—at any recursion depth—communicates with its
+      four neighbors through <strong>at most one doorway on each outer edge</strong> (Top, Bottom, Left, Right).
+      By induction, a room at any level reduces to a <code>4&times;4</code> matrix of shortest port-to-port distances.
+    </p>
+  </section>
+
+  <section>
+    <h2>Worked Example Trace &amp; Interactive Stepper</h2>
+    <p>
+      In the <code>5&times;5</code> example, the mundane diagrams reduce to four 4-port gadgets:
+      <code>T</code> connects all four ports (4–8 steps), <code>t</code> bridges <code>T&harr;R</code> and <code>B&harr;L</code> (4 steps),
+      <code>2</code> bridges <code>T&harr;L</code> and <code>B&harr;R</code> (4 steps), and <code>9</code> has four isolated doorways (0 internal edges).
+      Compressing each cell to its 4 ports turns the <code>25&times;25</code> maze into a 100-node graph.
+    </p>
+
+    <figure>
+      <svg id="fig1-svg" viewBox="0 0 695 428" width="100%" role="img" aria-label="Worked example 5x5 room-gadget graph and shortest path">
+<style>.f1-lbl{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#333}.f1-room{font:bold 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2c4257}.f1-dead{fill:#f3efe4}.f1-live{fill:#fbfaf3}.f1-chord{stroke:#c7c1b3;stroke-width:1.25;fill:none}.f1-seg{stroke:#9b2226;stroke-width:2.6;stroke-linecap:round;fill:none;opacity:0.25;transition:opacity .2s}.f1-seg.active{opacity:1;stroke-width:3.2}.f1-seg.past{opacity:0.85}.f1-port{fill:#8a8578}.f1-port.on{fill:#9b2226}.f1-note{font:11px Palatino,Georgia,serif;fill:#555}</style>
+<text x="82.0" y="20" text-anchor="middle" class="f1-lbl">c=0</text>
+<text x="26" y="72.0" text-anchor="middle" class="f1-lbl">r=0</text>
+<text x="154.0" y="20" text-anchor="middle" class="f1-lbl">c=1</text>
+<text x="26" y="144.0" text-anchor="middle" class="f1-lbl">r=1</text>
+<text x="226.0" y="20" text-anchor="middle" class="f1-lbl">c=2</text>
+<text x="26" y="216.0" text-anchor="middle" class="f1-lbl">r=2</text>
+<text x="298.0" y="20" text-anchor="middle" class="f1-lbl">c=3</text>
+<text x="26" y="288.0" text-anchor="middle" class="f1-lbl">r=3</text>
+<text x="370.0" y="20" text-anchor="middle" class="f1-lbl">c=4</text>
+<text x="26" y="360.0" text-anchor="middle" class="f1-lbl">r=4</text>
+<rect x="49" y="35" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="50" class="f1-room">9</text>
+<circle cx="82.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="121" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="50" class="f1-room">2</text>
+<line x1="154.0" y1="36.0" x2="122.0" y2="68.0" class="f1-chord"/>
+<line x1="154.0" y1="100.0" x2="186.0" y2="68.0" class="f1-chord"/>
+<circle cx="154.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="193" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="50" class="f1-room">t</text>
+<line x1="226.0" y1="36.0" x2="258.0" y2="68.0" class="f1-chord"/>
+<line x1="226.0" y1="100.0" x2="194.0" y2="68.0" class="f1-chord"/>
+<circle cx="226.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="265" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="50" class="f1-room">t</text>
+<line x1="298.0" y1="36.0" x2="330.0" y2="68.0" class="f1-chord"/>
+<line x1="298.0" y1="100.0" x2="266.0" y2="68.0" class="f1-chord"/>
+<circle cx="298.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="337" y="35" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="50" class="f1-room">9</text>
+<circle cx="370.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="49" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="122" class="f1-room">2</text>
+<line x1="82.0" y1="108.0" x2="50.0" y2="140.0" class="f1-chord"/>
+<line x1="82.0" y1="172.0" x2="114.0" y2="140.0" class="f1-chord"/>
+<circle cx="82.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="121" y="107" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="122" class="f1-room">9</text>
+<circle cx="154.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="193" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="122" class="f1-room">2</text>
+<line x1="226.0" y1="108.0" x2="194.0" y2="140.0" class="f1-chord"/>
+<line x1="226.0" y1="172.0" x2="258.0" y2="140.0" class="f1-chord"/>
+<circle cx="226.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="265" y="107" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="122" class="f1-room">9</text>
+<circle cx="298.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="337" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="122" class="f1-room">t</text>
+<line x1="370.0" y1="108.0" x2="402.0" y2="140.0" class="f1-chord"/>
+<line x1="370.0" y1="172.0" x2="338.0" y2="140.0" class="f1-chord"/>
+<circle cx="370.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="49" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="194" class="f1-room">T</text>
+<line x1="82.0" y1="180.0" x2="82.0" y2="244.0" class="f1-chord"/>
+<line x1="82.0" y1="180.0" x2="50.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="180.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="244.0" x2="50.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="244.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<line x1="50.0" y1="212.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<circle cx="82.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="121" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="194" class="f1-room">T</text>
+<line x1="154.0" y1="180.0" x2="154.0" y2="244.0" class="f1-chord"/>
+<line x1="154.0" y1="180.0" x2="122.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="180.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="244.0" x2="122.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="244.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<line x1="122.0" y1="212.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<circle cx="154.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="193" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="194" class="f1-room">t</text>
+<line x1="226.0" y1="180.0" x2="258.0" y2="212.0" class="f1-chord"/>
+<line x1="226.0" y1="244.0" x2="194.0" y2="212.0" class="f1-chord"/>
+<circle cx="226.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="265" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="194" class="f1-room">2</text>
+<line x1="298.0" y1="180.0" x2="266.0" y2="212.0" class="f1-chord"/>
+<line x1="298.0" y1="244.0" x2="330.0" y2="212.0" class="f1-chord"/>
+<circle cx="298.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="337" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="194" class="f1-room">T</text>
+<line x1="370.0" y1="180.0" x2="370.0" y2="244.0" class="f1-chord"/>
+<line x1="370.0" y1="180.0" x2="338.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="180.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="244.0" x2="338.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="244.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<line x1="338.0" y1="212.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<circle cx="370.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="49" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="266" class="f1-room">t</text>
+<line x1="82.0" y1="252.0" x2="114.0" y2="284.0" class="f1-chord"/>
+<line x1="82.0" y1="316.0" x2="50.0" y2="284.0" class="f1-chord"/>
+<circle cx="82.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="121" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="266" class="f1-room">t</text>
+<line x1="154.0" y1="252.0" x2="186.0" y2="284.0" class="f1-chord"/>
+<line x1="154.0" y1="316.0" x2="122.0" y2="284.0" class="f1-chord"/>
+<circle cx="154.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="193" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="266" class="f1-room">t</text>
+<line x1="226.0" y1="252.0" x2="258.0" y2="284.0" class="f1-chord"/>
+<line x1="226.0" y1="316.0" x2="194.0" y2="284.0" class="f1-chord"/>
+<circle cx="226.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="265" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="266" class="f1-room">2</text>
+<line x1="298.0" y1="252.0" x2="266.0" y2="284.0" class="f1-chord"/>
+<line x1="298.0" y1="316.0" x2="330.0" y2="284.0" class="f1-chord"/>
+<circle cx="298.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="337" y="251" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="266" class="f1-room">9</text>
+<circle cx="370.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="49" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="338" class="f1-room">9</text>
+<circle cx="82.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="121" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="338" class="f1-room">9</text>
+<circle cx="154.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="193" y="323" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="338" class="f1-room">t</text>
+<line x1="226.0" y1="324.0" x2="258.0" y2="356.0" class="f1-chord"/>
+<line x1="226.0" y1="388.0" x2="194.0" y2="356.0" class="f1-chord"/>
+<circle cx="226.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="265" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="338" class="f1-room">9</text>
+<circle cx="298.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="337" y="323" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="338" class="f1-room">t</text>
+<line x1="370.0" y1="324.0" x2="402.0" y2="356.0" class="f1-chord"/>
+<line x1="370.0" y1="388.0" x2="338.0" y2="356.0" class="f1-chord"/>
+<circle cx="370.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="356.0" r="2.3" class="f1-port"/>
+<line id="f1-seg-1" x1="50.0" y1="212.0" x2="114.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-2" x1="114.0" y1="212.0" x2="122.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-3" x1="122.0" y1="212.0" x2="186.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-4" x1="186.0" y1="212.0" x2="194.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-5" x1="194.0" y1="212.0" x2="226.0" y2="244.0" class="f1-seg"/>
+<line id="f1-seg-6" x1="226.0" y1="244.0" x2="226.0" y2="252.0" class="f1-seg"/>
+<line id="f1-seg-7" x1="226.0" y1="252.0" x2="258.0" y2="284.0" class="f1-seg"/>
+<line id="f1-seg-8" x1="258.0" y1="284.0" x2="266.0" y2="284.0" class="f1-seg"/>
+<line id="f1-seg-9" x1="266.0" y1="284.0" x2="298.0" y2="252.0" class="f1-seg"/>
+<line id="f1-seg-10" x1="298.0" y1="252.0" x2="298.0" y2="244.0" class="f1-seg"/>
+<line id="f1-seg-11" x1="298.0" y1="244.0" x2="330.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-12" x1="330.0" y1="212.0" x2="338.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-13" x1="338.0" y1="212.0" x2="402.0" y2="212.0" class="f1-seg"/>
+<circle id="f1-cursor" cx="50.0" cy="212.0" r="5.5" fill="#1e5631" stroke="#fffff8" stroke-width="1.5"/>
+<text x="432" y="50" class="f1-room" style="fill:#111">Room Types (5×5 mundane)</text>
+<text x="432" y="74" class="f1-lbl">T : all 4 ports linked (4–8 steps)</text>
+<text x="432" y="94" class="f1-lbl">t : T↔R (4), B↔L (4)</text>
+<text x="432" y="114" class="f1-lbl">2 : T↔L (4), B↔R (4)</text>
+<text x="432" y="134" class="f1-lbl">9 : 0 links (blocked dead-end)</text>
+<line x1="432" y1="154" x2="652" y2="154" stroke="#d9d4c7"/>
+<text x="432" y="176" class="f1-note">Entry: any Left port (c=0, 0 steps)</text>
+<text x="432" y="196" class="f1-note">Exit: any Right port (c=4)</text>
+<text x="432" y="216" class="f1-note">Doorway between cells: +1 step</text>
+<text x="432" y="246" class="f1-room" style="fill:#9b2226">Total L→R = 40 steps</text>
+<text x="432" y="266" class="f1-note">100 port-nodes vs 625 cells (25×25)</text>
+</svg>
+      <div class="stepper" id="stepper">
+        <button type="button" id="btn-prev">Prev</button>
+        <button type="button" id="btn-next">Next</button>
+        <button type="button" id="btn-play">Play</button>
+        <button type="button" id="btn-reset">Reset</button>
+        <span class="readout" id="step-readout">Step 0 / 13 &middot; Cost 0</span>
+        <div class="step-desc" id="step-desc"></div>
+      </div>
+      <figcaption>
+        <strong>Figure 1.</strong> Worked example (Level 1, 0 expansions) as a 5&times;5 room-gadget graph.
+        Step through the 13 transitions from Left boundary <code>(2,0).L</code> to Right boundary <code>(2,4).R</code> (total 40 steps).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Real Input Anatomy</h2>
+    <p>
+      Across all <code>36</code> mundane rooms in <code>input.txt</code>, doorways are sparse:
+      exactly <code>12</code> of <code>36</code> rooms connect any given pair of ports, yielding
+      <code>72</code> finite port-pair distances ranging from <code>26</code> to <code>46</code> steps.
+      <span class="sidenote-number"></span><span class="sidenote">
+        In <code>T</code>'s recursive grid, room <code>9</code> appears 39 times, <code>B</code> 35 times, and <code>t</code> 29 times;
+        all 36 distinct room types appear at least once.
+      </span>
+      Across Levels 1–9, <code>T</code>'s shortest <code>L&rarr;R</code> path grows by roughly <code>30.29&times;</code> per level—faster
+      than the <code>19&times;</code> side-length growth because paths wind vertically through detours around dead-end rooms.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Real input anatomy: mundane port-pair distance distribution and exponential level scaling">
+<style>.f2-title{font:bold 12px Palatino,Georgia,serif;fill:#111}.f2-ax{font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#555}.f2-lbl{font:10.5px Palatino,Georgia,serif;fill:#333}</style>
+<text x="46" y="18" class="f2-title">A. Mundane Port-Pair Distances (n = 72 reachable)</text>
+<line x1="46" y1="191" x2="306" y2="191" stroke="#aaa" stroke-width="1"/>
+<rect x="51.0" y="98.0" width="33.3" height="93.0" fill="#2c4257" opacity="0.88"/>
+<text x="67.7" y="94.0" text-anchor="middle" class="f2-ax">19</text>
+<text x="67.7" y="205" text-anchor="middle" class="f2-ax">26</text>
+<rect x="94.3" y="54.0" width="33.3" height="137.0" fill="#2c4257" opacity="0.88"/>
+<text x="111.0" y="50.0" text-anchor="middle" class="f2-ax">28</text>
+<text x="111.0" y="205" text-anchor="middle" class="f2-ax">30</text>
+<rect x="137.7" y="102.9" width="33.3" height="88.1" fill="#2c4257" opacity="0.88"/>
+<text x="154.3" y="98.9" text-anchor="middle" class="f2-ax">18</text>
+<text x="154.3" y="205" text-anchor="middle" class="f2-ax">34</text>
+<rect x="181.0" y="171.4" width="33.3" height="19.6" fill="#2c4257" opacity="0.88"/>
+<text x="197.7" y="167.4" text-anchor="middle" class="f2-ax">4</text>
+<text x="197.7" y="205" text-anchor="middle" class="f2-ax">38</text>
+<rect x="224.3" y="186.1" width="33.3" height="4.9" fill="#2c4257" opacity="0.88"/>
+<text x="241.0" y="182.1" text-anchor="middle" class="f2-ax">1</text>
+<text x="241.0" y="205" text-anchor="middle" class="f2-ax">42</text>
+<rect x="267.7" y="181.2" width="33.3" height="9.8" fill="#2c4257" opacity="0.88"/>
+<text x="284.3" y="177.2" text-anchor="middle" class="f2-ax">2</text>
+<text x="284.3" y="205" text-anchor="middle" class="f2-ax">46</text>
+<text x="176.0" y="223" text-anchor="middle" class="f2-lbl">Shortest mundane path length (steps)</text>
+<text x="46" y="239" class="f2-ax">Room types (36): 0-edge: 3, 1-edge: 18, 3-edge: 12, 6-edge: 3</text>
+<text x="386" y="18" class="f2-title">B. Recursive Scaling Across Levels 1–9 (log₁₀)</text>
+<line x1="386" y1="191" x2="654" y2="191" stroke="#aaa" stroke-width="1"/>
+<line x1="386" y1="36" x2="386" y2="191" stroke="#aaa" stroke-width="1"/>
+<line x1="383" y1="179.5" x2="654" y2="179.5" stroke="#ece8dc" stroke-width="1"/>
+<text x="380" y="182.5" text-anchor="end" class="f2-ax">10^3</text>
+<line x1="383" y1="144.9" x2="654" y2="144.9" stroke="#ece8dc" stroke-width="1"/>
+<text x="380" y="147.9" text-anchor="end" class="f2-ax">10^6</text>
+<line x1="383" y1="110.4" x2="654" y2="110.4" stroke="#ece8dc" stroke-width="1"/>
+<text x="380" y="113.4" text-anchor="end" class="f2-ax">10^9</text>
+<line x1="383" y1="75.8" x2="654" y2="75.8" stroke="#ece8dc" stroke-width="1"/>
+<text x="380" y="78.8" text-anchor="end" class="f2-ax">10^12</text>
+<line x1="383" y1="41.3" x2="654" y2="41.3" stroke="#ece8dc" stroke-width="1"/>
+<text x="380" y="44.3" text-anchor="end" class="f2-ax">10^15</text>
+<text x="394.0" y="205" text-anchor="middle" class="f2-ax">L1</text>
+<text x="425.5" y="205" text-anchor="middle" class="f2-ax">L2</text>
+<text x="457.0" y="205" text-anchor="middle" class="f2-ax">L3</text>
+<text x="488.5" y="205" text-anchor="middle" class="f2-ax">L4</text>
+<text x="520.0" y="205" text-anchor="middle" class="f2-ax">L5</text>
+<text x="551.5" y="205" text-anchor="middle" class="f2-ax">L6</text>
+<text x="583.0" y="205" text-anchor="middle" class="f2-ax">L7</text>
+<text x="614.5" y="205" text-anchor="middle" class="f2-ax">L8</text>
+<text x="646.0" y="205" text-anchor="middle" class="f2-ax">L9</text>
+<polyline points="394.0,184.6 425.5,169.9 457.0,155.1 488.5,140.4 520.0,125.7 551.5,110.9 583.0,96.2 614.5,81.5 646.0,66.8" fill="none" stroke="#b07d1a" stroke-width="1.8" stroke-dasharray="4,3"/>
+<polyline points="394.0,178.5 425.5,161.2 457.0,144.1 488.5,127.1 520.0,110.0 551.5,92.9 583.0,75.9 614.5,58.8 646.0,41.8" fill="none" stroke="#9b2226" stroke-width="2.2"/>
+<circle cx="394.0" cy="184.6" r="2.6" fill="#b07d1a"/>
+<circle cx="425.5" cy="169.9" r="2.6" fill="#b07d1a"/>
+<circle cx="457.0" cy="155.1" r="2.6" fill="#b07d1a"/>
+<circle cx="488.5" cy="140.4" r="2.6" fill="#b07d1a"/>
+<circle cx="520.0" cy="125.7" r="2.6" fill="#b07d1a"/>
+<circle cx="551.5" cy="110.9" r="2.6" fill="#b07d1a"/>
+<circle cx="583.0" cy="96.2" r="2.6" fill="#b07d1a"/>
+<circle cx="614.5" cy="81.5" r="2.6" fill="#b07d1a"/>
+<circle cx="646.0" cy="66.8" r="2.6" fill="#b07d1a"/>
+<circle cx="394.0" cy="178.5" r="3.0" fill="#9b2226"/>
+<circle cx="425.5" cy="161.2" r="3.0" fill="#9b2226"/>
+<circle cx="457.0" cy="144.1" r="3.0" fill="#9b2226"/>
+<circle cx="488.5" cy="127.1" r="3.0" fill="#9b2226"/>
+<circle cx="520.0" cy="110.0" r="3.0" fill="#9b2226"/>
+<circle cx="551.5" cy="92.9" r="3.0" fill="#9b2226"/>
+<circle cx="583.0" cy="75.9" r="3.0" fill="#9b2226"/>
+<circle cx="614.5" cy="58.8" r="3.0" fill="#9b2226"/>
+<circle cx="646.0" cy="41.8" r="3.0" fill="#9b2226"/>
+<text x="642.0" y="33.8" text-anchor="end" class="f2-ax" style="fill:#9b2226">L→R: 9.08×10¹⁴</text>
+<text x="642.0" y="158.0" text-anchor="end" class="f2-ax" style="fill:#b07d1a">Side: 6.13×10¹² (19¹⁰)</text>
+<text x="520.0" y="223" text-anchor="middle" class="f2-lbl">DP level (L1 = 0 expansions, L9 = 8 expansions)</text>
+</svg>
+      <figcaption>
+        <strong>Figure 2.</strong> <em>Left:</em> Distribution of the 72 reachable mundane port-pair distances across the 36 rooms.
+        <em>Right:</em> Log₁₀ growth of <code>T[L][R]</code> (red, reaching <code>907,931,040,455,146</code>) versus grid side length <code>19<sup>L+1</sup></code> (amber).
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Algorithm &amp; Implementation</h2>
+    <p>
+      Both the Rust and Python solutions run 9 bottom-up DP rounds (Level 1 = mundane-in-recursive, through Level 9 = 8 expansions).
+      In each round and for each room template, we run 4 multi-source Dijkstras—seeded at cost 0 on all <code>N</code> cells along
+      side <code>s1 &isin; {T, B, L, R}</code>—over a graph of <code>4N<sup>2</sup></code> nodes (<code>1,444</code> nodes for <code>N=19</code>).
+      Each node has up to 3 internal edges (from the previous level's <code>4&times;4</code> matrix) and 1 external doorway edge of weight <code>1</code>.
+    </p>
+
+    <pre><code>for _ in 0..levels {
+    let mut next_dists = vec![[[INF; 4]; 4]; num_rooms];
+    for (room_id, room) in rooms.iter().enumerate() {
+        for s1 in 0..4 {
+            // Multi-source Dijkstra from all cells on boundary s1
+            d.fill(INF);
+            let mut pq = BinaryHeap::new();
+            // ... seed boundary s1 at cost 0 ...
+            while let Some(Reverse((cost, idx))) = pq.pop() {
+                // 1. Traverse inside sub_id from `side` to `next_side`
+                //    using `dists[sub_id][side][next_side]`
+                // 2. Step across doorway (+1) to adjacent cell&#x27;s opposite port
+            }
+            for s2 in 0..4 {
+                next_dists[room_id][s1][s2] = min_on_boundary(s2, &amp;d);
+            }
+        }
+    }
+    dists = next_dists;
+}</code></pre>
+    <p>
+      The Python solution uses the identical <code>4N<sup>2</sup></code>-node contraction, skipping the other 35 rooms on the final level
+      since only <code>T</code> is needed at Level 9:
+    </p>
+    <pre><code>def solve(text: str, expansions: int = 8) -&gt; str:
+    rooms = parse_input(text)
+    dists = {name: compute_mundane_dists(mun) for name, (_, mun) in rooms.items()}
+    total_levels = expansions + 1  # 0 expansions = 1 level; 8 expansions = 9 levels
+    for level in range(1, total_levels + 1):
+        if level == total_levels:
+            dists = {&quot;T&quot;: solve_level(rooms[&quot;T&quot;][0], dists)}
+        else:
+            dists = {name: solve_level(rec, dists) for name, (rec, _) in rooms.items()}
+    return str(dists[&quot;T&quot;][2][3])  # L=2 -&gt; R=3</code></pre>
+  </section>
+
+  <section>
+    <h2>Cross-Model &amp; Cross-Language Benchmarks</h2>
+    <p>
+      Eight arms solved Day 12 across four models (<code>Hyd-Low</code>, <code>Neon-Low</code>, <code>Sonnet-Med</code>, <code>Opus-Low</code>)
+      and two languages (<code>rust</code>, <code>python</code>).
+      <span class="sidenote-number"></span><span class="sidenote">
+        Six arms ran in <code>live</code> mode; two (<code>Sonnet-Med</code> Rust and <code>Opus-Low</code> Python) ran in <code>practice</code> mode.
+      </span>
+      <code>Hyd-Low</code> in Python posted the fastest wall-clock time at <code>41.51s</code>, while Rust arms compiled in <code>140–353 ms</code>
+      and executed in <code>21.3–59.7 ms</code>—roughly <code>8–19&times;</code> faster at runtime than Python (<code>179.5–415.2 ms</code>).
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 715 272" width="100%" role="img" aria-label="Cross-model and cross-language benchmark comparison for all 8 arms">
+<style>.f3-title{font:bold 12px Palatino,Georgia,serif;fill:#111}.f3-lbl{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#222}.f3-val{font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#444}.f3-sub{font:10px Palatino,Georgia,serif;fill:#666}</style>
+<text x="152" y="18" class="f3-title">A. Total Wall-Clock Time (s) — Part 1 only</text>
+<text x="465" y="18" class="f3-title">B. Compile + Exec (ms)</text>
+<text x="144" y="53" text-anchor="end" class="f3-lbl">python · Hyd-Low</text>
+<rect x="152" y="42" width="29.7" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="186.7" y="53" class="f3-val">41.5s</text>
+<rect x="465.0" y="42" width="73.4" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="543.4" y="53" class="f3-val">203.1ms</text>
+<text x="144" y="79" text-anchor="end" class="f3-lbl">rust · Hyd-Low</text>
+<rect x="152" y="68" width="42.0" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="199.0" y="79" class="f3-val">58.7s</text>
+<rect x="465" y="68" width="55.5" height="15" fill="#b07d1a" opacity="0.85"/>
+<rect x="520.5" y="68" width="7.7" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="533.2" y="79" class="f3-val">154+21.3ms</text>
+<text x="144" y="105" text-anchor="end" class="f3-lbl">python · Sonnet-Med</text>
+<rect x="152" y="94" width="50.9" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="207.9" y="105" class="f3-val">71.1s</text>
+<rect x="465.0" y="94" width="83.4" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="553.4" y="105" class="f3-val">230.9ms</text>
+<text x="144" y="131" text-anchor="end" class="f3-lbl">python · Opus-Low [P]</text>
+<rect x="152" y="120" width="55.8" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="212.8" y="131" class="f3-val">78.1s</text>
+<rect x="465.0" y="120" width="150.0" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="620.0" y="131" class="f3-val">415.2ms</text>
+<text x="144" y="157" text-anchor="end" class="f3-lbl">python · Neon-Low</text>
+<rect x="152" y="146" width="58.5" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="215.5" y="157" class="f3-val">81.8s</text>
+<rect x="465.0" y="146" width="64.8" height="15" fill="#2c4257" opacity="0.88"/>
+<text x="534.8" y="157" class="f3-val">179.5ms</text>
+<text x="144" y="183" text-anchor="end" class="f3-lbl">rust · Opus-Low</text>
+<rect x="152" y="172" width="62.0" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="219.0" y="183" class="f3-val">86.7s</text>
+<rect x="465" y="172" width="55.0" height="15" fill="#b07d1a" opacity="0.85"/>
+<rect x="520.0" y="172" width="8.0" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="533.0" y="183" class="f3-val">152+22.3ms</text>
+<text x="144" y="209" text-anchor="end" class="f3-lbl">rust · Neon-Low</text>
+<rect x="152" y="198" width="64.5" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="221.5" y="209" class="f3-val">90.1s</text>
+<rect x="465" y="198" width="50.6" height="15" fill="#b07d1a" opacity="0.85"/>
+<rect x="515.6" y="198" width="7.8" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="528.4" y="209" class="f3-val">140+21.6ms</text>
+<text x="144" y="235" text-anchor="end" class="f3-lbl">rust · Sonnet-Med [P]</text>
+<rect x="152" y="224" width="220.0" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="377.0" y="235" class="f3-val">307.6s (3×)</text>
+<rect x="465" y="224" width="127.4" height="15" fill="#b07d1a" opacity="0.85"/>
+<rect x="592.4" y="224" width="21.6" height="15" fill="#9b2226" opacity="0.88"/>
+<text x="619.0" y="235" class="f3-val">353+59.7ms</text>
+<text x="152" y="268" class="f3-sub">Colors: Rust (#9b2226), Python (#2c4257), Compile (#b07d1a). [P] = practice mode; unmarked = live.</text>
+</svg>
+      <figcaption>
+        <strong>Figure 3.</strong> All 8 <code>(language, model)</code> arms from <code>benchmarks.json</code>.
+        <code>Sonnet-Med</code> Rust required 3 attempts (<code>307.6s</code>); all other arms solved on attempt 1.
+      </figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Lang</th><th>Model</th><th>Mode</th><th class="num">Att</th>
+          <th class="num">Wall</th><th class="num">Compile</th><th class="num">Exec</th>
+          <th class="num">Tokens</th><th class="num">Thinking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>python</code></td><td>Hyd-Low</td><td>live</td><td class='num'>1</td><td class='num'>41.51s</td><td class='num'>0.0 ms</td><td class='num'>203.1 ms</td><td class='num'>25,094</td><td class='num'>8,113</td></tr><tr><td><code>rust</code></td><td>Hyd-Low</td><td>live</td><td class='num'>1</td><td class='num'>58.70s</td><td class='num'>153.7 ms</td><td class='num'>21.3 ms</td><td class='num'>29,780</td><td class='num'>11,940</td></tr><tr><td><code>python</code></td><td>Sonnet-Med</td><td>live</td><td class='num'>1</td><td class='num'>71.14s</td><td class='num'>0.0 ms</td><td class='num'>230.9 ms</td><td class='num'>20,397</td><td class='num'>0</td></tr><tr><td><code>python</code></td><td>Opus-Low</td><td>practice</td><td class='num'>1</td><td class='num'>78.08s</td><td class='num'>0.0 ms</td><td class='num'>415.2 ms</td><td class='num'>18,751</td><td class='num'>0</td></tr><tr><td><code>python</code></td><td>Neon-Low</td><td>live</td><td class='num'>1</td><td class='num'>81.80s</td><td class='num'>0.0 ms</td><td class='num'>179.5 ms</td><td class='num'>26,898</td><td class='num'>10,356</td></tr><tr><td><code>rust</code></td><td>Opus-Low</td><td>live</td><td class='num'>1</td><td class='num'>86.70s</td><td class='num'>152.2 ms</td><td class='num'>22.3 ms</td><td class='num'>19,842</td><td class='num'>0</td></tr><tr><td><code>rust</code></td><td>Neon-Low</td><td>live</td><td class='num'>1</td><td class='num'>90.15s</td><td class='num'>140.1 ms</td><td class='num'>21.6 ms</td><td class='num'>27,317</td><td class='num'>10,371</td></tr><tr><td><code>rust</code></td><td>Sonnet-Med</td><td>practice</td><td class='num'>3</td><td class='num'>307.59s</td><td class='num'>352.6 ms</td><td class='num'>59.7 ms</td><td class='num'>95,087</td><td class='num'>0</td></tr>
+      </tbody>
+    </table>
+  </section>
+</article>
+
+<script>
+(function() {
+  const steps = [{"r": 2, "c": 0, "p": "L", "room": "T", "cum": 0, "delta": 0, "kind": "start", "desc": "Enter workshop at (2,0).L (Left boundary, 0 steps)"}, {"r": 2, "c": 0, "p": "R", "room": "T", "cum": 6, "delta": 6, "kind": "internal", "prev_r": 2, "prev_c": 0, "prev_p": "L", "desc": "Inside room 'T' at (2,0): L \u2192 R (+6)"}, {"r": 2, "c": 1, "p": "L", "room": "T", "cum": 7, "delta": 1, "kind": "doorway", "prev_r": 2, "prev_c": 0, "prev_p": "R", "desc": "Step through doorway (2,0).R \u2192 (2,1).L (+1)"}, {"r": 2, "c": 1, "p": "R", "room": "T", "cum": 13, "delta": 6, "kind": "internal", "prev_r": 2, "prev_c": 1, "prev_p": "L", "desc": "Inside room 'T' at (2,1): L \u2192 R (+6)"}, {"r": 2, "c": 2, "p": "L", "room": "t", "cum": 14, "delta": 1, "kind": "doorway", "prev_r": 2, "prev_c": 1, "prev_p": "R", "desc": "Step through doorway (2,1).R \u2192 (2,2).L (+1)"}, {"r": 2, "c": 2, "p": "B", "room": "t", "cum": 18, "delta": 4, "kind": "internal", "prev_r": 2, "prev_c": 2, "prev_p": "L", "desc": "Inside room 't' at (2,2): L \u2192 B (+4)"}, {"r": 3, "c": 2, "p": "T", "room": "t", "cum": 19, "delta": 1, "kind": "doorway", "prev_r": 2, "prev_c": 2, "prev_p": "B", "desc": "Step through doorway (2,2).B \u2192 (3,2).T (+1)"}, {"r": 3, "c": 2, "p": "R", "room": "t", "cum": 23, "delta": 4, "kind": "internal", "prev_r": 3, "prev_c": 2, "prev_p": "T", "desc": "Inside room 't' at (3,2): T \u2192 R (+4)"}, {"r": 3, "c": 3, "p": "L", "room": "2", "cum": 24, "delta": 1, "kind": "doorway", "prev_r": 3, "prev_c": 2, "prev_p": "R", "desc": "Step through doorway (3,2).R \u2192 (3,3).L (+1)"}, {"r": 3, "c": 3, "p": "T", "room": "2", "cum": 28, "delta": 4, "kind": "internal", "prev_r": 3, "prev_c": 3, "prev_p": "L", "desc": "Inside room '2' at (3,3): L \u2192 T (+4)"}, {"r": 2, "c": 3, "p": "B", "room": "2", "cum": 29, "delta": 1, "kind": "doorway", "prev_r": 3, "prev_c": 3, "prev_p": "T", "desc": "Step through doorway (3,3).T \u2192 (2,3).B (+1)"}, {"r": 2, "c": 3, "p": "R", "room": "2", "cum": 33, "delta": 4, "kind": "internal", "prev_r": 2, "prev_c": 3, "prev_p": "B", "desc": "Inside room '2' at (2,3): B \u2192 R (+4)"}, {"r": 2, "c": 4, "p": "L", "room": "T", "cum": 34, "delta": 1, "kind": "doorway", "prev_r": 2, "prev_c": 3, "prev_p": "R", "desc": "Step through doorway (2,3).R \u2192 (2,4).L (+1)"}, {"r": 2, "c": 4, "p": "R", "room": "T", "cum": 40, "delta": 6, "kind": "internal", "prev_r": 2, "prev_c": 4, "prev_p": "L", "desc": "Inside room 'T' at (2,4): L \u2192 R (+6)"}];
+  let idx = 0;
+  let timer = null;
+  const readout = document.getElementById("step-readout");
+  const desc = document.getElementById("step-desc");
+  const cursor = document.getElementById("f1-cursor");
+  const cellW = 72, padX = 46, padY = 32;
+
+  function portXY(c, r, p) {
+    const x0 = padX + c * cellW, y0 = padY + r * cellW;
+    const cx = x0 + cellW / 2, cy = y0 + cellW / 2;
+    if (p === "T") return [cx, y0 + 4];
+    if (p === "B") return [cx, y0 + cellW - 4];
+    if (p === "L") return [x0 + 4, cy];
+    return [x0 + cellW - 4, cy];
+  }
+
+  function render() {
+    const s = steps[idx];
+    const [x, y] = portXY(s.c, s.r, s.p);
+    cursor.setAttribute("cx", x.toFixed(1));
+    cursor.setAttribute("cy", y.toFixed(1));
+    for (let i = 1; i < steps.length; i++) {
+      const el = document.getElementById("f1-seg-" + i);
+      if (!el) continue;
+      el.classList.remove("active", "past");
+      if (i === idx) el.classList.add("active");
+      else if (i < idx) el.classList.add("past");
+    }
+    readout.textContent = "Step " + idx + " / " + (steps.length - 1) + " · Cost " + s.cum;
+    desc.textContent = s.desc;
+  }
+
+  function stopPlay() {
+    if (timer !== null) {
+      clearInterval(timer);
+      timer = null;
+      document.getElementById("btn-play").textContent = "Play";
+    }
+  }
+
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    stopPlay();
+    if (idx > 0) { idx--; render(); }
+  });
+  document.getElementById("btn-next").addEventListener("click", () => {
+    stopPlay();
+    if (idx < steps.length - 1) { idx++; render(); }
+  });
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    stopPlay();
+    idx = 0;
+    render();
+  });
+  document.getElementById("btn-play").addEventListener("click", () => {
+    if (timer !== null) {
+      stopPlay();
+      return;
+    }
+    if (idx >= steps.length - 1) idx = 0;
+    document.getElementById("btn-play").textContent = "Pause";
+    timer = setInterval(() => {
+      if (idx < steps.length - 1) {
+        idx++;
+        render();
+      } else {
+        stopPlay();
+      }
+    }, 650);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig1-svg" viewBox="0 0 695 428" width="100%" role="img" aria-label="Worked example 5x5 room-gadget graph and shortest path">
+<style>.f1-lbl{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#333}.f1-room{font:bold 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2c4257}.f1-dead{fill:#f3efe4}.f1-live{fill:#fbfaf3}.f1-chord{stroke:#c7c1b3;stroke-width:1.25;fill:none}.f1-seg{stroke:#9b2226;stroke-width:2.6;stroke-linecap:round;fill:none;opacity:0.25;transition:opacity .2s}.f1-seg.active{opacity:1;stroke-width:3.2}.f1-seg.past{opacity:0.85}.f1-port{fill:#8a8578}.f1-port.on{fill:#9b2226}.f1-note{font:11px Palatino,Georgia,serif;fill:#555}</style>
+<text x="82.0" y="20" text-anchor="middle" class="f1-lbl">c=0</text>
+<text x="26" y="72.0" text-anchor="middle" class="f1-lbl">r=0</text>
+<text x="154.0" y="20" text-anchor="middle" class="f1-lbl">c=1</text>
+<text x="26" y="144.0" text-anchor="middle" class="f1-lbl">r=1</text>
+<text x="226.0" y="20" text-anchor="middle" class="f1-lbl">c=2</text>
+<text x="26" y="216.0" text-anchor="middle" class="f1-lbl">r=2</text>
+<text x="298.0" y="20" text-anchor="middle" class="f1-lbl">c=3</text>
+<text x="26" y="288.0" text-anchor="middle" class="f1-lbl">r=3</text>
+<text x="370.0" y="20" text-anchor="middle" class="f1-lbl">c=4</text>
+<text x="26" y="360.0" text-anchor="middle" class="f1-lbl">r=4</text>
+<rect x="49" y="35" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="50" class="f1-room">9</text>
+<circle cx="82.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="121" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="50" class="f1-room">2</text>
+<line x1="154.0" y1="36.0" x2="122.0" y2="68.0" class="f1-chord"/>
+<line x1="154.0" y1="100.0" x2="186.0" y2="68.0" class="f1-chord"/>
+<circle cx="154.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="193" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="50" class="f1-room">t</text>
+<line x1="226.0" y1="36.0" x2="258.0" y2="68.0" class="f1-chord"/>
+<line x1="226.0" y1="100.0" x2="194.0" y2="68.0" class="f1-chord"/>
+<circle cx="226.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="265" y="35" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="50" class="f1-room">t</text>
+<line x1="298.0" y1="36.0" x2="330.0" y2="68.0" class="f1-chord"/>
+<line x1="298.0" y1="100.0" x2="266.0" y2="68.0" class="f1-chord"/>
+<circle cx="298.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="337" y="35" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="50" class="f1-room">9</text>
+<circle cx="370.0" cy="36.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="100.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="68.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="68.0" r="2.3" class="f1-port"/>
+<rect x="49" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="122" class="f1-room">2</text>
+<line x1="82.0" y1="108.0" x2="50.0" y2="140.0" class="f1-chord"/>
+<line x1="82.0" y1="172.0" x2="114.0" y2="140.0" class="f1-chord"/>
+<circle cx="82.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="121" y="107" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="122" class="f1-room">9</text>
+<circle cx="154.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="193" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="122" class="f1-room">2</text>
+<line x1="226.0" y1="108.0" x2="194.0" y2="140.0" class="f1-chord"/>
+<line x1="226.0" y1="172.0" x2="258.0" y2="140.0" class="f1-chord"/>
+<circle cx="226.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="265" y="107" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="122" class="f1-room">9</text>
+<circle cx="298.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="337" y="107" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="122" class="f1-room">t</text>
+<line x1="370.0" y1="108.0" x2="402.0" y2="140.0" class="f1-chord"/>
+<line x1="370.0" y1="172.0" x2="338.0" y2="140.0" class="f1-chord"/>
+<circle cx="370.0" cy="108.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="172.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="140.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="140.0" r="2.3" class="f1-port"/>
+<rect x="49" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="194" class="f1-room">T</text>
+<line x1="82.0" y1="180.0" x2="82.0" y2="244.0" class="f1-chord"/>
+<line x1="82.0" y1="180.0" x2="50.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="180.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="244.0" x2="50.0" y2="212.0" class="f1-chord"/>
+<line x1="82.0" y1="244.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<line x1="50.0" y1="212.0" x2="114.0" y2="212.0" class="f1-chord"/>
+<circle cx="82.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="121" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="194" class="f1-room">T</text>
+<line x1="154.0" y1="180.0" x2="154.0" y2="244.0" class="f1-chord"/>
+<line x1="154.0" y1="180.0" x2="122.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="180.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="244.0" x2="122.0" y2="212.0" class="f1-chord"/>
+<line x1="154.0" y1="244.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<line x1="122.0" y1="212.0" x2="186.0" y2="212.0" class="f1-chord"/>
+<circle cx="154.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="193" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="194" class="f1-room">t</text>
+<line x1="226.0" y1="180.0" x2="258.0" y2="212.0" class="f1-chord"/>
+<line x1="226.0" y1="244.0" x2="194.0" y2="212.0" class="f1-chord"/>
+<circle cx="226.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="265" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="194" class="f1-room">2</text>
+<line x1="298.0" y1="180.0" x2="266.0" y2="212.0" class="f1-chord"/>
+<line x1="298.0" y1="244.0" x2="330.0" y2="212.0" class="f1-chord"/>
+<circle cx="298.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="337" y="179" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="194" class="f1-room">T</text>
+<line x1="370.0" y1="180.0" x2="370.0" y2="244.0" class="f1-chord"/>
+<line x1="370.0" y1="180.0" x2="338.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="180.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="244.0" x2="338.0" y2="212.0" class="f1-chord"/>
+<line x1="370.0" y1="244.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<line x1="338.0" y1="212.0" x2="402.0" y2="212.0" class="f1-chord"/>
+<circle cx="370.0" cy="180.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="244.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="212.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="212.0" r="2.3" class="f1-port"/>
+<rect x="49" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="266" class="f1-room">t</text>
+<line x1="82.0" y1="252.0" x2="114.0" y2="284.0" class="f1-chord"/>
+<line x1="82.0" y1="316.0" x2="50.0" y2="284.0" class="f1-chord"/>
+<circle cx="82.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="121" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="266" class="f1-room">t</text>
+<line x1="154.0" y1="252.0" x2="186.0" y2="284.0" class="f1-chord"/>
+<line x1="154.0" y1="316.0" x2="122.0" y2="284.0" class="f1-chord"/>
+<circle cx="154.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="193" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="266" class="f1-room">t</text>
+<line x1="226.0" y1="252.0" x2="258.0" y2="284.0" class="f1-chord"/>
+<line x1="226.0" y1="316.0" x2="194.0" y2="284.0" class="f1-chord"/>
+<circle cx="226.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="265" y="251" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="266" class="f1-room">2</text>
+<line x1="298.0" y1="252.0" x2="266.0" y2="284.0" class="f1-chord"/>
+<line x1="298.0" y1="316.0" x2="330.0" y2="284.0" class="f1-chord"/>
+<circle cx="298.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="337" y="251" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="266" class="f1-room">9</text>
+<circle cx="370.0" cy="252.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="316.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="284.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="284.0" r="2.3" class="f1-port"/>
+<rect x="49" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="58" y="338" class="f1-room">9</text>
+<circle cx="82.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="82.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="50.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="114.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="121" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="130" y="338" class="f1-room">9</text>
+<circle cx="154.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="154.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="122.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="186.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="193" y="323" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="202" y="338" class="f1-room">t</text>
+<line x1="226.0" y1="324.0" x2="258.0" y2="356.0" class="f1-chord"/>
+<line x1="226.0" y1="388.0" x2="194.0" y2="356.0" class="f1-chord"/>
+<circle cx="226.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="226.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="194.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="258.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="265" y="323" width="66" height="66" rx="4" class="f1-dead" stroke="#d9d4c7" stroke-width="1"/>
+<text x="274" y="338" class="f1-room">9</text>
+<circle cx="298.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="298.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="266.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="330.0" cy="356.0" r="2.3" class="f1-port"/>
+<rect x="337" y="323" width="66" height="66" rx="4" class="f1-live" stroke="#d9d4c7" stroke-width="1"/>
+<text x="346" y="338" class="f1-room">t</text>
+<line x1="370.0" y1="324.0" x2="402.0" y2="356.0" class="f1-chord"/>
+<line x1="370.0" y1="388.0" x2="338.0" y2="356.0" class="f1-chord"/>
+<circle cx="370.0" cy="324.0" r="2.3" class="f1-port"/>
+<circle cx="370.0" cy="388.0" r="2.3" class="f1-port"/>
+<circle cx="338.0" cy="356.0" r="2.3" class="f1-port"/>
+<circle cx="402.0" cy="356.0" r="2.3" class="f1-port"/>
+<line id="f1-seg-1" x1="50.0" y1="212.0" x2="114.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-2" x1="114.0" y1="212.0" x2="122.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-3" x1="122.0" y1="212.0" x2="186.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-4" x1="186.0" y1="212.0" x2="194.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-5" x1="194.0" y1="212.0" x2="226.0" y2="244.0" class="f1-seg"/>
+<line id="f1-seg-6" x1="226.0" y1="244.0" x2="226.0" y2="252.0" class="f1-seg"/>
+<line id="f1-seg-7" x1="226.0" y1="252.0" x2="258.0" y2="284.0" class="f1-seg"/>
+<line id="f1-seg-8" x1="258.0" y1="284.0" x2="266.0" y2="284.0" class="f1-seg"/>
+<line id="f1-seg-9" x1="266.0" y1="284.0" x2="298.0" y2="252.0" class="f1-seg"/>
+<line id="f1-seg-10" x1="298.0" y1="252.0" x2="298.0" y2="244.0" class="f1-seg"/>
+<line id="f1-seg-11" x1="298.0" y1="244.0" x2="330.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-12" x1="330.0" y1="212.0" x2="338.0" y2="212.0" class="f1-seg"/>
+<line id="f1-seg-13" x1="338.0" y1="212.0" x2="402.0" y2="212.0" class="f1-seg"/>
+<circle id="f1-cursor" cx="50.0" cy="212.0" r="5.5" fill="#1e5631" stroke="#fffff8" stroke-width="1.5"/>
+<text x="432" y="50" class="f1-room" style="fill:#111">Room Types (5×5 mundane)</text>
+<text x="432" y="74" class="f1-lbl">T : all 4 ports linked (4–8 steps)</text>
+<text x="432" y="94" class="f1-lbl">t : T↔R (4), B↔L (4)</text>
+<text x="432" y="114" class="f1-lbl">2 : T↔L (4), B↔R (4)</text>
+<text x="432" y="134" class="f1-lbl">9 : 0 links (blocked dead-end)</text>
+<line x1="432" y1="154" x2="652" y2="154" stroke="#d9d4c7"/>
+<text x="432" y="176" class="f1-note">Entry: any Left port (c=0, 0 steps)</text>
+<text x="432" y="196" class="f1-note">Exit: any Right port (c=4)</text>
+<text x="432" y="216" class="f1-note">Doorway between cells: +1 step</text>
+<text x="432" y="246" class="f1-room" style="fill:#9b2226">Total L→R = 40 steps</text>
+<text x="432" y="266" class="f1-note">100 port-nodes vs 625 cells (25×25)</text>
+</svg>
