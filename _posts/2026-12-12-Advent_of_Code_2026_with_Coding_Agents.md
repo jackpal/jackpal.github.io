@@ -22,7 +22,7 @@ Three findings stood out:
 2. **Rust and deeper-thinking models traded generation speed for much faster programs.** Rust averaged 14 ms execution time vs. 405 ms in Python (up to 16.5× faster on compute-heavy days), while Gemini 4 Neon's extra reasoning produced Python solutions that ran more than 3× faster than Sonnet's or Hydrogen's Python.
 3. **Eliminating the agent tool loop made solving both fast and cheap.** Replacing open-ended shell tool loops with a deterministic host-side harness (fetch once, single-turn code generation, host-side testing and submission) let every arm finish all 12 days cleanly for **$0.68–$1.87** in total API token cost.
 
-![Time-to-solution vs. mean execution time across all 8 arms](/assets/posts/2026-12-12-aoc2026-solve-vs-runtime.svg)
+![Time-to-solution vs. mean execution time across all 8 arms](/assets/posts/2026-12-12-aoc2026-solve-vs-runtime.svg?v=2)
 
 <!--more-->
 
@@ -52,7 +52,7 @@ The 12 puzzles in 2026 divided clearly into two difficulty bands. Days 1–6 and
 - **Day 10 (Icy Expanse):** Bipartite matching in Part 1 followed by synchronized broadcast A* search in Part 2 (median 49.4 s).
 - **Day 12 (Unfathomable Workshop):** Hierarchical 4-port contraction on recursively expanded fractal grids. This was the hardest puzzle of the year for the LLMs, with the highest median solve time (81.8 s), highest output token count (114K tokens across 8 arms), and the largest variance across arms (41.5 s to 307.6 s).
 
-![Advent of Code 2026 solve time and output tokens by day](/assets/posts/2026-12-12-aoc2026-difficulty-by-day.svg)
+![Advent of Code 2026 solve time and output tokens by day](/assets/posts/2026-12-12-aoc2026-difficulty-by-day.svg?v=2)
 
 ## Models and Languages: Solve Time vs. Execution Speed
 
@@ -77,7 +77,7 @@ Across the 12-day season, two consistent trade-offs appeared:
 | Gemini 4 Neon (Low) | Rust | 634.8 s | 41.7 s | 12.6 ms | 135.0 ms | 23 |
 | Gemini 4 Neon (Low) | Python | 652.5 s | 43.1 s | **57.3 ms** | 0.0 ms | 23 |
 
-![Rust vs. Python median execution time by day](/assets/posts/2026-12-12-aoc2026-rust-vs-python-exec.svg)
+![Rust vs. Python median execution time by day](/assets/posts/2026-12-12-aoc2026-rust-vs-python-exec.svg?v=2)
 
 Taken together, the dominant strategy for **time-to-solution** was clear: **use fast, low-overhead models writing in Python, even on the hardest days.** A 400 ms Python program that finishes generation 20 seconds earlier beats a 20 ms Rust program by 19.6 seconds. Rust and deeper-thinking models are still useful as consensus verifiers or as insurance against an occasional brute-force Python timeout, but they do not win the race.
 
@@ -202,7 +202,7 @@ Every run logged uncached input tokens, output tokens (including thinking tokens
 
 *\*`thinking_tokens` are reported separately on Gemini and are already included inside `output_tokens` (not double-counted). Anthropic includes reasoning tokens in `output_tokens`.*
 
-![Full-season API cost breakdown across all 8 arms](/assets/posts/2026-12-12-aoc2026-token-cost.svg)
+![Full-season API cost breakdown across all 8 arms](/assets/posts/2026-12-12-aoc2026-token-cost.svg?v=2)
 
 A few practical cost observations:
 
