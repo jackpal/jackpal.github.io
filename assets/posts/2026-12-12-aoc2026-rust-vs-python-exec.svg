@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355">
+<rect width="760" height="355" fill="#ffffff"/>
+<text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111">Rust vs. Python Median Execution Time by Day (Log Scale)</text>
+<text x="16" y="41" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#666">On I/O-bound days (D01–D06) both run in ~10–18 ms. On compute-heavy days (D09, D10, D12), Rust is 6×–16.5× faster.</text>
+<line x1="114.3" y1="62" x2="114.3" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="114.3" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">3ms</text>
+<line x1="170.1" y1="62" x2="170.1" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="170.1" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">5ms</text>
+<line x1="245.8" y1="62" x2="245.8" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="245.8" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">10ms</text>
+<line x1="321.6" y1="62" x2="321.6" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="321.6" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">20ms</text>
+<line x1="421.7" y1="62" x2="421.7" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="421.7" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">50ms</text>
+<line x1="497.4" y1="62" x2="497.4" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="497.4" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">100ms</text>
+<line x1="573.1" y1="62" x2="573.1" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="573.1" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">200ms</text>
+<line x1="673.2" y1="62" x2="673.2" y2="305" stroke="#eceae2" stroke-width="1"/>
+<text x="673.2" y="321" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#666">500ms</text>
+<text x="60" y="77.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D01</text>
+<line x1="260.1" y1="74" x2="277.5" y2="74" stroke="#999" stroke-width="1.8"/>
+<circle cx="260.1" cy="74" r="4" fill="#a3262a"/>
+<circle cx="277.5" cy="74" r="4" fill="#235789"/>
+<text x="285.5" y="77.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">1.2×</text>
+<text x="60" y="97.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D02</text>
+<line x1="249.9" y1="94" x2="260.5" y2="94" stroke="#999" stroke-width="1.8"/>
+<circle cx="249.9" cy="94" r="4" fill="#a3262a"/>
+<circle cx="260.5" cy="94" r="4" fill="#235789"/>
+<text x="268.5" y="97.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">1.1×</text>
+<text x="60" y="117.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D03</text>
+<line x1="266.8" y1="114" x2="430.9" y2="114" stroke="#999" stroke-width="1.8"/>
+<circle cx="266.8" cy="114" r="4" fill="#a3262a"/>
+<circle cx="430.9" cy="114" r="4" fill="#235789"/>
+<text x="438.9" y="117.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">4.5× (12 vs 54ms)</text>
+<text x="60" y="137.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D04</text>
+<line x1="270.1" y1="134" x2="291.6" y2="134" stroke="#999" stroke-width="1.8"/>
+<circle cx="270.1" cy="134" r="4" fill="#a3262a"/>
+<circle cx="291.6" cy="134" r="4" fill="#235789"/>
+<text x="299.6" y="137.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">1.2×</text>
+<text x="60" y="157.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D05</text>
+<line x1="281.9" y1="154" x2="313.8" y2="154" stroke="#999" stroke-width="1.8"/>
+<circle cx="281.9" cy="154" r="4" fill="#a3262a"/>
+<circle cx="313.8" cy="154" r="4" fill="#235789"/>
+<text x="321.8" y="157.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">1.3×</text>
+<text x="60" y="177.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D06</text>
+<line x1="264.7" y1="174" x2="281.4" y2="174" stroke="#999" stroke-width="1.8"/>
+<circle cx="264.7" cy="174" r="4" fill="#a3262a"/>
+<circle cx="281.4" cy="174" r="4" fill="#235789"/>
+<text x="289.4" y="177.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">1.2×</text>
+<text x="60" y="197.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D07</text>
+<line x1="283.1" y1="194" x2="454.2" y2="194" stroke="#999" stroke-width="1.8"/>
+<circle cx="283.1" cy="194" r="4" fill="#a3262a"/>
+<circle cx="454.2" cy="194" r="4" fill="#235789"/>
+<text x="462.2" y="197.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">4.8× (14 vs 67ms)</text>
+<text x="60" y="217.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D08</text>
+<line x1="125.4" y1="214" x2="273.8" y2="214" stroke="#999" stroke-width="1.8"/>
+<circle cx="125.4" cy="214" r="4" fill="#a3262a"/>
+<circle cx="273.8" cy="214" r="4" fill="#235789"/>
+<text x="281.8" y="217.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">3.9× (3 vs 13ms)</text>
+<text x="60" y="237.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D09</text>
+<line x1="274.4" y1="234" x2="469.6" y2="234" stroke="#999" stroke-width="1.8"/>
+<circle cx="274.4" cy="234" r="4" fill="#a3262a"/>
+<circle cx="469.6" cy="234" r="4" fill="#235789"/>
+<text x="477.6" y="237.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">6.0× (13 vs 78ms)</text>
+<text x="60" y="257.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D10</text>
+<line x1="355.0" y1="254" x2="661.0" y2="254" stroke="#999" stroke-width="1.8"/>
+<circle cx="355.0" cy="254" r="4" fill="#a3262a"/>
+<circle cx="661.0" cy="254" r="4" fill="#235789"/>
+<text x="669.0" y="257.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">16.5× (27 vs 447ms)</text>
+<text x="60" y="277.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D11</text>
+<line x1="269.3" y1="274" x2="354.6" y2="274" stroke="#999" stroke-width="1.8"/>
+<circle cx="269.3" cy="274" r="4" fill="#a3262a"/>
+<circle cx="354.6" cy="274" r="4" fill="#235789"/>
+<text x="362.6" y="277.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#666">2.2×</text>
+<text x="60" y="297.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#333">D12</text>
+<line x1="333.3" y1="294" x2="588.8" y2="294" stroke="#999" stroke-width="1.8"/>
+<circle cx="333.3" cy="294" r="4" fill="#a3262a"/>
+<circle cx="588.8" cy="294" r="4" fill="#235789"/>
+<text x="596.8" y="297.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#a3262a">10.4× (22 vs 231ms)</text>
+<circle cx="70" cy="342" r="4" fill="#a3262a"/>
+<text x="78" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#444">Rust median exec</text>
+<circle cx="195" cy="342" r="4" fill="#235789"/>
+<text x="203" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#444">Python median exec</text>
+</svg>
