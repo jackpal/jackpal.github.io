@@ -97,11 +97,35 @@ Two results stood out:
 
 We pre-installed a full scientific stack for Python (`numpy`, `scipy`, `networkx`, `z3`, `sympy`) and eight common crates for Rust (`rustc_hash`, `itertools`, `regex`, `num`, `petgraph`, `rayon`, `pathfinding`, `good_lp`), and listed them in the prompt.
 
-In practice, the LLMs rarely needed third-party libraries because writing the algorithm directly in standard library code was easy for them:
+In practice, the LLMs rarely needed third-party libraries because implementing the algorithms directly using standard libraries was straightforward. Across 2026, 19 of 23 Python solutions used only the standard library, and `rustc_hash` was the only external crate imported in Rust.
 
-- **2026 Python (23 solution files):** 19 of 23 solutions used only the Python standard library. Third-party imports appeared in just three files: `numpy` on Day 7 Part 2 and Day 10 Part 1, `scipy.optimize.linear_sum_assignment` on Day 10 Part 1 (bipartite matching), and `z3` on Day 9 Part 2 (140 × 140 single-loop constraint solving).
-- **All historic + 2026 Python (536 solution files):** Third-party packages appeared in only 36 of 536 files (~6.7%): `numpy` (32), `scipy` (3), `z3` (1), and `sympy` / `networkx` (0). The most frequently used standard-library tools were `collections.deque` (56), `collections.defaultdict` (44), `re` (89), `math` (31), `collections.Counter` (25), `itertools` (24), `heapq` (20), and `functools.cache`/`lru_cache` (12).
-- **Rust (23 files in 2026; 536 files all-time):** In 2026, only one external crate was imported: `rustc_hash` (7 of 23 files, for faster `FxHashMap`/`FxHashSet`). Across all 536 Rust files, `petgraph`, `pathfinding`, and `good_lp` were used zero times.
+### Python Library Usage
+
+| Library / Symbol | Kind | 2026 (23 files) | All Years 2015–2026 (536 files) | Notable Usage |
+| --- | --- | ---: | ---: | --- |
+| `collections.deque` | stdlib | 6 | 56 | BFS / shortest-path queues |
+| `re` | stdlib | 2 | 89 | Input parsing |
+| `collections.defaultdict` | stdlib | 2 | 44 | Adjacency lists & sparse grids |
+| `math` | stdlib | 5 | 31 | `gcd`, `lcm`, `prod`, `isqrt` |
+| `collections.Counter` | stdlib | 2 | 25 | Frequency counting (9× on Days 1–5) |
+| `itertools` | stdlib | 0 | 24 | Combinations & permutations |
+| `heapq` | stdlib | 2 | 20 | Dijkstra & A* priority queues |
+| `functools.cache` / `lru_cache` | stdlib | 0 | 12 | Top-down memoization / DP |
+| `numpy` | third-party | 2 | 32 | 2026 Day 7 Part 2, Day 10 Part 1 |
+| `scipy` | third-party | 1 | 3 | 2026 Day 10 Part 1 (`linear_sum_assignment`) |
+| `z3` | third-party | 1 | 1 | 2026 Day 9 Part 2 (140 × 140 loop solver) |
+| `sympy` / `networkx` | third-party | 0 | 0 | Pre-installed, never needed |
+
+### Rust External Crate Usage
+
+| Crate | 2026 (23 files) | All Years 2015–2026 (536 files) | Notable Usage |
+| --- | ---: | ---: | --- |
+| `rustc_hash` (`FxHashMap` / `FxHashSet`) | 7 | 137 | Fast non-cryptographic hashing |
+| `rayon` | 0 | 7 | Parallel search on heavy historic days |
+| `itertools` | 0 | 4 | Iterator combinators |
+| `regex` | 0 | 4 | Input parsing |
+| `num` | 0 | 3 | Arbitrary-precision / rational math |
+| `petgraph` / `pathfinding` / `good_lp` | 0 | 0 | Pre-installed, never needed |
 
 Historically, Python's `collections.Counter` is particularly useful on early-day puzzles (appearing 25 times overall, including 9 times in Days 1–5). Advent of Code 2026 Day 1 Part 1 was a textbook example—the entire working solution is three lines of logic:
 
