@@ -25,9 +25,9 @@ To avoid both issues, the pipeline asks the model to write a Python generator sc
 
 1. **Input staging:** After all eight arms finish a day, the harness copies the puzzle HTML (`part1.html`, `part2.html`), `input.txt`, the solved Python and Rust files, and a deduplicated `benchmarks.json` file into a staging directory.
 2. **Programmatic generation:** The model reads those files and writes a self-contained Python script (`build_explainer.py`) that parses `input.txt` and `benchmarks.json`, computes exact counts and scaling metrics, generates three inline `<svg>` figures programmatically, and writes a single HTML5 file with embedded CSS and vanilla JavaScript.
-3. **Validation:** The harness runs the script and verifies that the output is at least 4,000 bytes, contains a complete `<html>...</html>` document and at least one inline `<svg>`, and includes no external `<script>` or `<link>` URLs.
+3. **Validation and SVG layout audit:** The harness runs the script and verifies that the output is at least 4,000 bytes, contains a complete `<html>...</html>` document and at least one inline `<svg>`, and includes no external `<script>` or `<link>` URLs. It then runs a static SVG layout auditor that estimates rendered text bounding boxes from each element's font family, size, weight, and `text-anchor` to detect `viewBox` clipping, text-on-text overlaps, and text colliding with plotted data lines. If any defects remain, the pipeline triggers an automated repair pass with the exact list of failing labels and coordinates.
 
-Computing the statistics and SVG geometry in Python eliminates arithmetic and data-transcription errors.
+Computing the statistics and SVG geometry in Python eliminates arithmetic and data-transcription errors, while the static SVG layout audit catches bounding-box collisions automatically.
 
 ## Prompt Structure
 
@@ -52,6 +52,10 @@ Workflow (programmatic — avoid hand-typing large raw HTML/SVG strings):
      zero external CDN links.
 3. Run the script and verify the output (>= 4000 bytes, contains <svg and
    </html>, zero external script/link tags).
+4. Run the SVG layout audit gate to check every inline <svg> for viewBox
+   clipping, text-on-text overlaps, and text-on-data-line collisions. Fix any
+   reported issues in the generator script and re-run until the audit reports
+   zero issues.
 
 Design Requirements:
 - Serif body, monospace code, ~60ch prose column with margin sidenotes,
@@ -69,6 +73,8 @@ The generated explainer includes:
 - **Figure 2 (Real input anatomy):** A histogram of the 72 reachable mundane port-pair distances computed from `input.txt`, paired with a log-scale plot of grid side length and shortest-path length across levels `L1` through `L9` (`9.08 × 10¹⁴` steps).
 - **Figure 3 (Benchmarks):** Wall-clock solve times and compile/execution times for all eight arms, followed by code excerpts.
 
-## Limitations
+## Automated SVG Layout Auditing
 
-Generating SVGs from Python removes numerical errors, but it does not measure rendered font widths. As a result, long text labels occasionally clip at the edge of an SVG `viewBox` or touch nearby data lines. Before publishing the Day 12 explainer above, I adjusted the `viewBox` width on Figures 1 and 3 and shifted one label's `y` coordinate on Figure 2. The rest of the document—prose, sidenotes, statistics, interactive JavaScript stepper, and code excerpts—is unchanged from the model's output.
+Generating SVGs from Python removes numerical errors, but Python scripts do not measure rendered font widths through a browser layout engine. Without a layout check, long labels occasionally clip at the edge of an SVG `viewBox`, overlap adjacent labels, or cross plotted data lines.
+
+Running the static SVG layout auditor across all 12 generated 2026 explainers caught 37 layout issues across 10 days—including clipped left/right `viewBox` margins, overlapping legend and axis labels, and curve annotations intersecting plotted polylines. All 37 issues were resolved by adjusting `viewBox` dimensions and label offsets, bringing every 2026 explainer (including the published Day 12 explainer above) to zero reported layout defects. The auditor also supports rendering PNG thumbnails via `qlmanage` on macOS for optional visual inspection.
