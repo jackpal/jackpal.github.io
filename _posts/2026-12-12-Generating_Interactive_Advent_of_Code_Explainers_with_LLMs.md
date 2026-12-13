@@ -75,6 +75,4 @@ The generated explainer includes:
 
 ## Automated SVG Layout Auditing
 
-Generating SVGs from Python removes numerical errors, but Python scripts do not measure rendered font widths through a browser layout engine. Without a layout check, long labels occasionally clip at the edge of an SVG `viewBox`, overlap adjacent labels, or cross plotted data lines.
-
-Running the static SVG layout auditor across all 12 generated 2026 explainers caught 37 layout issues across 10 days—including clipped left/right `viewBox` margins, overlapping legend and axis labels, and curve annotations intersecting plotted polylines. All 37 issues were resolved by adjusting `viewBox` dimensions and label offsets, bringing every 2026 explainer (including the published Day 12 explainer above) to zero reported layout defects. The auditor also supports rendering PNG thumbnails via `qlmanage` on macOS for optional visual inspection.
+Generating SVGs from Python eliminates numerical errors, but Python scripts do not measure rendered font widths through a browser layout engine. Across the 36 SVG diagrams generated for the 12 daily explainers, roughly 50% required layout adjustments on the first pass—typically `viewBox` margin clipping, overlapping legend or axis labels, or annotations crossing plotted polylines. The static SVG layout auditor detects these bounding-box defects automatically so the generator can adjust `viewBox` dimensions and label offsets before publishing, and it can also render PNG thumbnails via `qlmanage` on macOS for visual inspection.
