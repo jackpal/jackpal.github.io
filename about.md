@@ -12,4 +12,4 @@ twitter: [@palevich](https://twitter.com/palevich)
 
 ****
 
-theme: [hydout](https://fongandrew.github.io/hydeout/)
+theme: [hydeout](https://fongandrew.github.io/hydeout/)
