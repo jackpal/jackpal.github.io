@@ -62,6 +62,14 @@ Helium achieved these faster wall-clock times largely by generating fewer reason
 
 Across both languages, Helium used **31% fewer output tokens** and **42%–48% fewer thinking tokens** than Hydrogen. Notably, Helium's Rust arm spent almost the exact same number of thinking tokens as its Python arm (19,079 vs. 19,301), with the remaining ~9.7K output-token difference coming from Rust syntax and boilerplate.
 
+## Code Quality and Reliability
+
+Inspecting the 46 generated solutions shows where the runtime and reliability gains came from:
+
+- **First-pass compile and test hygiene:** 45 of 46 language-parts compiled and passed all embedded example tests on the first turn. Across all 23 Rust programs, there was only one compiler error total—a missing `'a` lifetime annotation on a closure parameter in Day 7 Part 2—which Helium fixed in a single repair turn.
+- **Runtime and algorithmic choices:** In Python, Helium achieved its 2.17× speedup over Hydrogen with similar median file length (48 vs. 47 non-blank lines) and 14% fewer non-thinking output tokens. On Day 9 Part 2 (the 140 × 140 loop solver), Helium solved the puzzle in 59.1 ms using pure-Python constraint propagation and backtracking rather than `z3`. In Rust, excluding Day 9 Part 2's 194.0 ms run, the remaining 22 parts averaged 12.8 ms—effectively tied with Hydrogen's 12.3 ms.
+- **Library usage:** 21 of 23 Python parts used only the standard library (`numpy` on Day 4 Part 2 and Day 10 Part 1, `scipy` on Day 10 Part 1). In Rust, `rustc_hash` (`FxHashMap` / `FxHashSet`) was the only external crate imported (9 of 23 parts).
+
 ## Complete Per-Day Results (`gemini-helium-low`)
 
 All 24 runs executed offline against the cached 2026 puzzle archive using the same single-turn zero-tool Turbo harness described in the [original post](/2026/12/12/Advent_of_Code_2026_with_Coding_Agents.html), with zero HTTP requests to `adventofcode.com`.
