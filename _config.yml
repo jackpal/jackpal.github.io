@@ -49,6 +49,11 @@ timezone: America/Los_Angeles
 exclude:
   - .agent
   - GEMINI.md
+  - Gemfile
+  - Gemfile.lock
   - README.md
   - frontmatter.json
+  - jekyll-theme-hydeout.gemspec
+  - node_modules
   - package.json
+  - vendor
