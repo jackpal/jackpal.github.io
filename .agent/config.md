@@ -8,7 +8,7 @@ This repository contains the source code for Jack Palevich's professional blog, 
 - **Theme**: Hydeout (remote_theme: fongandrew/hydeout)
 
 ## Tone and Style
-Refer to [GEMINI.md](file:///Users/jackpal/Developer/jackpal.github.io/GEMINI.md) for detailed guidelines.
+Refer to [GEMINI.md](../GEMINI.md) for detailed guidelines.
 - **Tone**: Professional, clear, optimistic, and useful.
 - **Style**: Brief, direct, active voice. Respect the reader's time.
 
