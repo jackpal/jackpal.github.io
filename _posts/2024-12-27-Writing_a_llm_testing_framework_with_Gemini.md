@@ -51,7 +51,7 @@ I constrained the design by requiring that:
 The process of implementing the program proceeded iteratively:
 
 1. Write a detailed spec.
-2. Paste the spec into [AI Studio](aistudio.google.com).
+2. Paste the spec into [AI Studio](https://aistudio.google.com).
 3. Paste the code into a Visual Studio Code project.
 4. Debug the code under the Visual Studio Code Python Debugger.
 5. Report errors and incorrect behavior to Gemini.
