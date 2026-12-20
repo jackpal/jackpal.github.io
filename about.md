@@ -8,7 +8,7 @@ I try to work out what's going on and what it means.
 
 github: [jackpal](https://github.com/jackpal)
 
-twitter: [@palevich](https://twitter.com/palevich)
+x: [@palevich](https://x.com/palevich)
 
 ****
 
