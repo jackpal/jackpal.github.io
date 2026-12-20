@@ -65,13 +65,12 @@ Design Requirements:
 
 ## Example: Day 12 (Unfathomable Workshop)
 
-[Day 12: Unfathomable Workshop](/assets/posts/2026-12-12-aoc2026-day12-explainer.html) asks for the shortest path across a recursively expanded grid of rooms. After 8 expansions, the real input has side length 19<sup>10</sup> ≈ 6.13 × 10<sup>12</sup> cells, ruling out explicit grid search. Because each room connects to neighboring rooms only through four doorway ports (`Top`, `Bottom`, `Left`, `Right`), every room type reduces to a 4×4 port-distance matrix, and bottom-up dynamic programming solves all 9 levels in about 21 ms in Rust.
+[Day 12: Unfathomable Workshop](/assets/posts/2026-12-12-aoc2026-day12-explainer.html) asks for the shortest path across a recursively expanded grid of rooms. After 8 expansions, even the 5×5 worked example has side length 5<sup>10</sup> = 9,765,625 cells (9.54 × 10<sup>13</sup> cells total), ruling out explicit grid search. Because each room connects to neighboring rooms only through four doorway ports (`Top`, `Bottom`, `Left`, `Right`), every room type reduces to a 4×4 port-distance matrix, and bottom-up dynamic programming solves all 9 levels in about 21 ms in Rust.
 
-The generated explainer includes:
+The published explainer (trimmed to worked-example figures only) includes:
 
 - **Figure 1 (Interactive stepper):** A 5×5 room-gadget port graph with `Prev`, `Next`, `Play`, and `Reset` controls tracing the 40-step shortest path across internal corridors and doorways, comparing 100 port-nodes against 625 raw grid cells.
-- **Figure 2 (Real input anatomy):** A histogram of the 72 reachable mundane port-pair distances computed from `input.txt`, paired with a log-scale plot of grid side length and shortest-path length across levels `L1` through `L9` (`9.08 × 10¹⁴` steps).
-- **Figure 3 (Benchmarks):** Wall-clock solve times and compile/execution times for all eight arms, followed by code excerpts.
+- **Figure 2 (Benchmarks):** Wall-clock solve times and compile/execution times for all eight arms, followed by code excerpts.
 
 ## Automated SVG Layout Auditing
 

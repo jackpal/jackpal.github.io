@@ -19,7 +19,7 @@ All eight arms solved all 12 days (24 stars total). Across the final 96-run matr
 Three findings stood out:
 
 1. **Fast models writing Python dominated time-to-solution—even on the hardest days.** Python won fastest wall-clock solve time on all 12 days (272 s total for Sonnet 5.5 and 310 s for Hydrogen across the entire contest), because saving 15–30 seconds of code generation easily outweighed saving a few hundred milliseconds of program execution time.
-2. **Rust and deeper-thinking models traded generation speed for much faster programs.** Rust averaged 14 ms execution time vs. 405 ms in Python (up to 16.5× faster on compute-heavy days), while Gemini 4 Neon's extra reasoning produced Python solutions that ran more than 3× faster than Sonnet's or Hydrogen's Python.
+2. **Rust and deeper-thinking models traded generation speed for much faster programs.** Rust averaged 14 ms execution time vs. 405 ms in Python (up to 16.4× faster on compute-heavy days), while Gemini 4 Neon's extra reasoning produced Python solutions that ran more than 3× faster than Sonnet's or Hydrogen's Python.
 3. **Eliminating the agent tool loop made solving both fast and cheap.** Replacing open-ended shell tool loops with a deterministic host-side harness (fetch once, single-turn code generation, host-side testing and submission) let every arm finish all 12 days cleanly for **$0.68–$1.87** in total API token cost.
 
 ![Time-to-solution vs. mean execution time across all 8 arms](/assets/posts/2026-12-12-aoc2026-solve-vs-runtime.svg?v=2)
@@ -45,7 +45,7 @@ The 2026 contest showed that current frontier LLMs can reliably choose the right
 
 ## Which Days Were Hardest for the LLMs?
 
-The 12 puzzles in 2026 divided clearly into two difficulty bands. Days 1–6 and Day 8 were solved quickly across all arms (median wall-clock time 10–27 seconds). Four days stood out as substantially harder:
+The 12 puzzles in 2026 divided clearly into two difficulty bands. Days 1–6 and Day 8 were solved quickly across all arms (median wall-clock time 10–27 seconds), Day 11 sat in the middle (41 seconds), and four days stood out as substantially harder:
 
 - **Day 7 (Lava Flows):** An overdetermined linear-constraint puzzle whose 791-line input contained 195 duplicated left-hand-side identifiers and a Part 2 description with no worked example. During the live run, the harness's 25-line input preview (first 20 and last 5 lines) hid both the repeated keys and the Part 2 target lines inside the 766 omitted middle lines, causing models to assume unique keys and make wrong guesses. Afterward, I added two generic input-summary heuristics to the preview builder—reporting duplicate keys whenever a truncated input uses `key: val` / `key = val` / `key -> val` lines, and grepping omitted lines for identifiers highlighted in Part 2 `<code>` tags—to restore context a full-file reader would see immediately. Re-running Day 7 with that generic preview allowed all eight arms to solve it cleanly in 24–67 seconds.
 - **Day 9 (Peaceful Parlor):** Reconstructing a single closed loop on a 140 × 140 grid using constraint propagation and subtour elimination (median 57.5 s).

@@ -113,7 +113,7 @@
 <circle cx="281.8" cy="385" r="2.8" fill="#fff" stroke="#a3262a" stroke-width="1.5"/>
 <circle cx="382.5" cy="385" r="4.3" fill="#a3262a"/>
 <polygon points="528.0,381.5 534.0,385 528.0,388.5" fill="#a3262a"/>
-<text x="382.5" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#a3262a">med 82s (max 308s →)</text>
+<text x="382.5" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#a3262a">med 80s (max 308s →)</text>
 <rect x="574" y="380" width="133.4" height="10" rx="1.5" fill="#a3262a" opacity="0.72"/>
 <text x="713.4" y="388.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444">114K</text>
 <circle cx="178" cy="434" r="3" fill="#fff" stroke="#555" stroke-width="1.5"/>
