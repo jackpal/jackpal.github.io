@@ -196,23 +196,24 @@
   <section>
     <p>
       Santa's receiving department sits at the far right edge of a fractal workshop built from
-      <code>36</code> named room templates, each <code>19&times;19</code>.
-      Starting from a single recursive instance of room <code>T</code>, the schematic requests
-      <strong>eight recursive expansions</strong> followed by one final mundane deployment—yielding
-      a square grid of <code>19<sup>10</sup> = 6,131,066,257,801</code> cells on a side.
+      named <code>N&times;N</code> room templates. In the worked example below (<code>4</code> room types,
+      each <code>5&times;5</code>), starting from a single recursive instance of room <code>T</code> and
+      applying <strong>eight recursive expansions</strong> followed by one final mundane deployment yields
+      a square grid of <code>5<sup>10</sup> = 9,765,625</code> cells on a side.
       <span class="sidenote-number"></span><span class="sidenote">
         From 2025 onward, Advent of Code runs for 12 days: two parts on Days 1–11 and a single-part
-        finale on Day 12 (<code>part2_wall_clock_s: null</code>).
+        finale on Day 12 (<code>part2_wall_clock_s: null</code>). All puzzle figures on this page use
+        the public 5&times;5 worked example rather than a personal input.
       </span>
-      Any explicit BFS or A* over the expanded maze is impossible: the grid contains
-      <code>3.76 &times; 10<sup>25</sup></code> cells, yet our shortest path from the leftmost column
-      to the rightmost column takes <code>907,931,040,455,146</code> steps.
+      Any explicit BFS or A* over the expanded maze is impossible: even the <code>5&times;5</code> example
+      contains <code>9.54 &times; 10<sup>13</sup></code> cells, yet the shortest path from the leftmost column
+      to the rightmost column takes <code>19,472,200</code> steps.
     </p>
 
     <div class="kpi-row">
-      <div class="kpi"><strong>36</strong>Room types (19&times;19)</div>
-      <div class="kpi"><strong>6,131,066,257,801</strong>Expanded side (19¹⁰)</div>
-      <div class="kpi"><strong>907,931,040,455,146</strong>Shortest L→R path</div>
+      <div class="kpi"><strong>4</strong>Example room types (5&times;5)</div>
+      <div class="kpi"><strong>9,765,625</strong>Expanded side (5¹⁰)</div>
+      <div class="kpi"><strong>19,472,200</strong>Example L→R path</div>
     </div>
   </section>
 
@@ -220,9 +221,7 @@
     <h2>The Naive Pitfall &amp; Complexity Shift</h2>
     <p>
       With zero recursive expansions (Level 1), the example's <code>5&times;5</code> room <code>T</code>
-      expands to a modest <code>25&times;25</code> maze (<code>625</code> cells, solved in <code>40</code> steps),
-      and the real input's <code>19&times;19</code> room expands to <code>361&times;361</code> (<code>130,321</code> cells,
-      <code>1,216</code> steps).
+      expands to a modest <code>25&times;25</code> maze (<code>625</code> cells, solved in <code>40</code> steps).
       <span class="sidenote-number"></span><span class="sidenote">
         Even in the 5&times;5 worked example, 8 expansions produce a <code>5<sup>10</sup> = 9,765,625</code>-wide
         grid (<code>9.54 &times; 10<sup>13</sup></code> cells) with an answer of <code>19,472,200</code>.
@@ -494,103 +493,11 @@
   </section>
 
   <section>
-    <h2>Real Input Anatomy</h2>
-    <p>
-      Across all <code>36</code> mundane rooms in <code>input.txt</code>, doorways are sparse:
-      exactly <code>12</code> of <code>36</code> rooms connect any given pair of ports, yielding
-      <code>72</code> finite port-pair distances ranging from <code>26</code> to <code>46</code> steps.
-      <span class="sidenote-number"></span><span class="sidenote">
-        In <code>T</code>'s recursive grid, room <code>9</code> appears 39 times, <code>B</code> 35 times, and <code>t</code> 29 times;
-        all 36 distinct room types appear at least once.
-      </span>
-      Across Levels 1–9, <code>T</code>'s shortest <code>L&rarr;R</code> path grows by roughly <code>30.29&times;</code> per level—faster
-      than the <code>19&times;</code> side-length growth because paths wind vertically through detours around dead-end rooms.
-    </p>
-
-    <figure>
-      <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Real input anatomy: mundane port-pair distance distribution and exponential level scaling">
-<style>.f2-title{font:bold 12px Palatino,Georgia,serif;fill:#111}.f2-ax{font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#555}.f2-lbl{font:10.5px Palatino,Georgia,serif;fill:#333}</style>
-<text x="46" y="18" class="f2-title">A. Mundane Port-Pair Distances (n = 72 reachable)</text>
-<line x1="46" y1="191" x2="306" y2="191" stroke="#aaa" stroke-width="1"/>
-<rect x="51.0" y="98.0" width="33.3" height="93.0" fill="#2c4257" opacity="0.88"/>
-<text x="67.7" y="94.0" text-anchor="middle" class="f2-ax">19</text>
-<text x="67.7" y="205" text-anchor="middle" class="f2-ax">26</text>
-<rect x="94.3" y="54.0" width="33.3" height="137.0" fill="#2c4257" opacity="0.88"/>
-<text x="111.0" y="50.0" text-anchor="middle" class="f2-ax">28</text>
-<text x="111.0" y="205" text-anchor="middle" class="f2-ax">30</text>
-<rect x="137.7" y="102.9" width="33.3" height="88.1" fill="#2c4257" opacity="0.88"/>
-<text x="154.3" y="98.9" text-anchor="middle" class="f2-ax">18</text>
-<text x="154.3" y="205" text-anchor="middle" class="f2-ax">34</text>
-<rect x="181.0" y="171.4" width="33.3" height="19.6" fill="#2c4257" opacity="0.88"/>
-<text x="197.7" y="167.4" text-anchor="middle" class="f2-ax">4</text>
-<text x="197.7" y="205" text-anchor="middle" class="f2-ax">38</text>
-<rect x="224.3" y="186.1" width="33.3" height="4.9" fill="#2c4257" opacity="0.88"/>
-<text x="241.0" y="182.1" text-anchor="middle" class="f2-ax">1</text>
-<text x="241.0" y="205" text-anchor="middle" class="f2-ax">42</text>
-<rect x="267.7" y="181.2" width="33.3" height="9.8" fill="#2c4257" opacity="0.88"/>
-<text x="284.3" y="177.2" text-anchor="middle" class="f2-ax">2</text>
-<text x="284.3" y="205" text-anchor="middle" class="f2-ax">46</text>
-<text x="176.0" y="223" text-anchor="middle" class="f2-lbl">Shortest mundane path length (steps)</text>
-<text x="46" y="239" class="f2-ax">Room types (36): 0-edge: 3, 1-edge: 18, 3-edge: 12, 6-edge: 3</text>
-<text x="386" y="18" class="f2-title">B. Recursive Scaling Across Levels 1–9 (log₁₀)</text>
-<line x1="386" y1="191" x2="654" y2="191" stroke="#aaa" stroke-width="1"/>
-<line x1="386" y1="36" x2="386" y2="191" stroke="#aaa" stroke-width="1"/>
-<line x1="383" y1="179.5" x2="654" y2="179.5" stroke="#ece8dc" stroke-width="1"/>
-<text x="380" y="182.5" text-anchor="end" class="f2-ax">10^3</text>
-<line x1="383" y1="144.9" x2="654" y2="144.9" stroke="#ece8dc" stroke-width="1"/>
-<text x="380" y="147.9" text-anchor="end" class="f2-ax">10^6</text>
-<line x1="383" y1="110.4" x2="654" y2="110.4" stroke="#ece8dc" stroke-width="1"/>
-<text x="380" y="113.4" text-anchor="end" class="f2-ax">10^9</text>
-<line x1="383" y1="75.8" x2="654" y2="75.8" stroke="#ece8dc" stroke-width="1"/>
-<text x="380" y="78.8" text-anchor="end" class="f2-ax">10^12</text>
-<line x1="383" y1="41.3" x2="654" y2="41.3" stroke="#ece8dc" stroke-width="1"/>
-<text x="380" y="44.3" text-anchor="end" class="f2-ax">10^15</text>
-<text x="394.0" y="205" text-anchor="middle" class="f2-ax">L1</text>
-<text x="425.5" y="205" text-anchor="middle" class="f2-ax">L2</text>
-<text x="457.0" y="205" text-anchor="middle" class="f2-ax">L3</text>
-<text x="488.5" y="205" text-anchor="middle" class="f2-ax">L4</text>
-<text x="520.0" y="205" text-anchor="middle" class="f2-ax">L5</text>
-<text x="551.5" y="205" text-anchor="middle" class="f2-ax">L6</text>
-<text x="583.0" y="205" text-anchor="middle" class="f2-ax">L7</text>
-<text x="614.5" y="205" text-anchor="middle" class="f2-ax">L8</text>
-<text x="646.0" y="205" text-anchor="middle" class="f2-ax">L9</text>
-<polyline points="394.0,184.6 425.5,169.9 457.0,155.1 488.5,140.4 520.0,125.7 551.5,110.9 583.0,96.2 614.5,81.5 646.0,66.8" fill="none" stroke="#b07d1a" stroke-width="1.8" stroke-dasharray="4,3"/>
-<polyline points="394.0,178.5 425.5,161.2 457.0,144.1 488.5,127.1 520.0,110.0 551.5,92.9 583.0,75.9 614.5,58.8 646.0,41.8" fill="none" stroke="#9b2226" stroke-width="2.2"/>
-<circle cx="394.0" cy="184.6" r="2.6" fill="#b07d1a"/>
-<circle cx="425.5" cy="169.9" r="2.6" fill="#b07d1a"/>
-<circle cx="457.0" cy="155.1" r="2.6" fill="#b07d1a"/>
-<circle cx="488.5" cy="140.4" r="2.6" fill="#b07d1a"/>
-<circle cx="520.0" cy="125.7" r="2.6" fill="#b07d1a"/>
-<circle cx="551.5" cy="110.9" r="2.6" fill="#b07d1a"/>
-<circle cx="583.0" cy="96.2" r="2.6" fill="#b07d1a"/>
-<circle cx="614.5" cy="81.5" r="2.6" fill="#b07d1a"/>
-<circle cx="646.0" cy="66.8" r="2.6" fill="#b07d1a"/>
-<circle cx="394.0" cy="178.5" r="3.0" fill="#9b2226"/>
-<circle cx="425.5" cy="161.2" r="3.0" fill="#9b2226"/>
-<circle cx="457.0" cy="144.1" r="3.0" fill="#9b2226"/>
-<circle cx="488.5" cy="127.1" r="3.0" fill="#9b2226"/>
-<circle cx="520.0" cy="110.0" r="3.0" fill="#9b2226"/>
-<circle cx="551.5" cy="92.9" r="3.0" fill="#9b2226"/>
-<circle cx="583.0" cy="75.9" r="3.0" fill="#9b2226"/>
-<circle cx="614.5" cy="58.8" r="3.0" fill="#9b2226"/>
-<circle cx="646.0" cy="41.8" r="3.0" fill="#9b2226"/>
-<text x="642.0" y="33.8" text-anchor="end" class="f2-ax" style="fill:#9b2226">L→R: 9.08×10¹⁴</text>
-<text x="642.0" y="158.0" text-anchor="end" class="f2-ax" style="fill:#b07d1a">Side: 6.13×10¹² (19¹⁰)</text>
-<text x="520.0" y="223" text-anchor="middle" class="f2-lbl">DP level (L1 = 0 expansions, L9 = 8 expansions)</text>
-</svg>
-      <figcaption>
-        <strong>Figure 2.</strong> <em>Left:</em> Distribution of the 72 reachable mundane port-pair distances across the 36 rooms.
-        <em>Right:</em> Log₁₀ growth of <code>T[L][R]</code> (red, reaching <code>907,931,040,455,146</code>) versus grid side length <code>19<sup>L+1</sup></code> (amber).
-      </figcaption>
-    </figure>
-  </section>
-
-  <section>
     <h2>Algorithm &amp; Implementation</h2>
     <p>
       Both the Rust and Python solutions run 9 bottom-up DP rounds (Level 1 = mundane-in-recursive, through Level 9 = 8 expansions).
       In each round and for each room template, we run 4 multi-source Dijkstras—seeded at cost 0 on all <code>N</code> cells along
-      side <code>s1 &isin; {T, B, L, R}</code>—over a graph of <code>4N<sup>2</sup></code> nodes (<code>1,444</code> nodes for <code>N=19</code>).
+      side <code>s1 &isin; {T, B, L, R}</code>—over a graph of <code>4N<sup>2</sup></code> nodes (<code>100</code> nodes for <code>N=5</code>).
       Each node has up to 3 internal edges (from the previous level's <code>4&times;4</code> matrix) and 1 external doorway edge of weight <code>1</code>.
     </p>
 
@@ -694,7 +601,7 @@
 <text x="152" y="268" class="f3-sub">Colors: Rust (#9b2226), Python (#2c4257), Compile (#b07d1a). [P] = practice mode; unmarked = live.</text>
 </svg>
       <figcaption>
-        <strong>Figure 3.</strong> All 8 <code>(language, model)</code> arms from <code>benchmarks.json</code>.
+        <strong>Figure 2.</strong> All 8 <code>(language, model)</code> arms from <code>benchmarks.json</code>.
         <code>Sonnet-Med</code> Rust required 3 attempts (<code>307.6s</code>); all other arms solved on attempt 1.
       </figcaption>
     </figure>
