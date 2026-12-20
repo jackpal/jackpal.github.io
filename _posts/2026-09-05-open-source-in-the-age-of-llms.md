@@ -22,8 +22,8 @@ Since then some notable releases have been:
 - [go-nat-pmp](https://github.com/jackpal/go-nat-pmp) A golang utility for a limited subset of the NAT PMP protocol.
 - [Dandy Dungeon](https://github.com/jackpal/dandy-dungeon) a collection of implementations of a multiplayer 2D dungeon crawler.
 
-Agentic coding agents have obsoleted these projects. There's little reason to use or extend them. Any of the modern agentic coding agents can implement as-good-or-better versions of these project in minutes, in the langauge and OS of your choice.
+Coding agents have obsoleted these projects. There's little reason to use or extend them. Any of the modern agentic coding agents can implement as-good-or-better versions of these projects in minutes, in the language and OS of your choice.
 
-I'm keeping my projects published, partly for history, and partly because some (the golang ones) are used in existing projects. But I don't expect to be doing further development on them, and I don't expect to be publishing similar projects in the future.
+I'm keeping my projects published, partly for history, and partly because some (the golang ones) are used in existing projects. But I don't expect to add new features to them, and I don't expect to be publishing similar projects in the future.
 
 I am still thinking about what it means to be doing hobby programming and hobby art in the agentic coding era.

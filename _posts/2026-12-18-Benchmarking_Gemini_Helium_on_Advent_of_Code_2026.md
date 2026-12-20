@@ -13,7 +13,7 @@ Three findings stood out:
 
 1. **Helium set a new fastest time in both languages.** Cumulative 12-day wall-clock solve time dropped to **206.3 s** in Python (33.5% faster than Hydrogen and 24.2% faster than the previous overall leader, Claude Sonnet 5.5 Python at 272.0 s) and **257.4 s** in Rust (34.0% faster than Hydrogen Rust—and faster than every other model's *Python* arm).
 2. **Helium wrote faster Python code while thinking less.** Mean Python execution time fell from **191.9 ms** (Hydrogen) to **88.6 ms** (2.17× faster), even as output tokens dropped by **31%** and thinking tokens dropped by **42%–48%**.
-3. **Accuracy was 100% on the first attempt.** Across all 46 language-parts (23 Python + 23 Rust), Helium solved every part on attempt 1 with zero retries, zero escalations, and unanimous Python/Rust consensus on all 12 days.
+3. **Accuracy was 100% on the first attempt.** Across all 46 language-parts (23 Python + 23 Rust), Helium solved every part on attempt 1 with zero submission retries, zero escalations, and unanimous Python/Rust consensus on all 12 days.
 
 ![Gemini Helium vs. original 8 arms: 12-day solve time vs. mean execution time](/assets/posts/2026-12-18-helium-vs-field-scatter.svg)
 
@@ -74,7 +74,7 @@ Inspecting the 46 generated solutions shows where the runtime and reliability ga
 
 All 24 runs executed offline against the cached 2026 puzzle archive using the same single-turn zero-tool Turbo harness described in the [original post](/2026/12/12/Advent_of_Code_2026_with_Coding_Agents.html), with zero HTTP requests to `adventofcode.com`.
 
-| Day | Python Wall | Rust Wall | Python Exec (P1 / P2) | Rust Exec (P1 / P2) | Attempts (Py / Rs) |
+| Day | Python Wall | Rust Wall | Python Exec (P1 / P2) | Rust Exec (P1 / P2) | Parts Solved (Py / Rs) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 8.3 s | 18.2 s | 19.4 / 17.8 ms | 8.9 / 9.7 ms | 2 / 2 |
 | 2 | 11.5 s | 13.4 s | 18.1 / 18.1 ms | 8.3 / 6.6 ms | 2 / 2 |

@@ -50,7 +50,7 @@ The 12 puzzles in 2026 divided clearly into two difficulty bands. Days 1–6 and
 - **Day 7 (Lava Flows):** An overdetermined linear-constraint puzzle whose 791-line input contained 195 duplicated left-hand-side identifiers and a Part 2 description with no worked example. During the live run, the harness's 25-line input preview (first 20 and last 5 lines) hid both the repeated keys and the Part 2 target lines inside the 766 omitted middle lines, causing models to assume unique keys and make wrong guesses. Afterward, I added two generic input-summary heuristics to the preview builder—reporting duplicate keys whenever a truncated input uses `key: val` / `key = val` / `key -> val` lines, and grepping omitted lines for identifiers highlighted in Part 2 `<code>` tags—to restore context a full-file reader would see immediately. Re-running Day 7 with that generic preview allowed all eight arms to solve it cleanly in 24–67 seconds.
 - **Day 9 (Peaceful Parlor):** Reconstructing a single closed loop on a 140 × 140 grid using constraint propagation and subtour elimination (median 57.5 s).
 - **Day 10 (Icy Expanse):** Bipartite matching in Part 1 followed by synchronized broadcast A* search in Part 2 (median 49.4 s).
-- **Day 12 (Unfathomable Workshop):** Hierarchical 4-port contraction on recursively expanded fractal grids. This was the hardest puzzle of the year for the LLMs, with the highest median solve time (81.8 s), highest output token count (114K tokens across 8 arms), and the largest variance across arms (41.5 s to 307.6 s).
+- **Day 12 (Unfathomable Workshop):** Hierarchical 4-port contraction on recursively expanded fractal grids. This was the hardest puzzle of the year for the LLMs, with the highest median solve time (79.9 s), highest output token count (114K tokens across 8 arms), and the largest variance across arms (41.5 s to 307.6 s).
 
 ![Advent of Code 2026 solve time and output tokens by day](/assets/posts/2026-12-12-aoc2026-difficulty-by-day.svg?v=2)
 
@@ -64,7 +64,7 @@ Across the 12-day season, two consistent trade-offs appeared:
    - `gemini-4-neon-low` spent roughly 65–70% of its output tokens on internal reasoning, making it the slowest to finish (634.8–652.5 s total, ~42 s median). However, its Python solutions averaged **57.3 ms** execution time—more than 3× faster than Sonnet or Hydrogen Python and 20× faster than Opus Python.
 2. **Rust was slower to write, but ran much faster.**
    - Python won fastest wall-clock solve time on **12 of 12 days**.
-   - On execution time, Rust and Python were nearly tied on easy I/O-bound days (Days 1–6: 10–18 ms, 1.1×–1.3× difference). On compute-heavy days, Rust pulled far ahead: **6.0×** faster on Day 9, **10.4×** on Day 12, and **16.5×** on Day 10 (27.2 ms vs. 447.0 ms). Overall mean execution time was **14.0 ms** in Rust vs. **405.2 ms** in Python (**28.9×**).
+   - On execution time, Rust and Python were nearly tied on easy I/O-bound days (Days 1–6: 10–18 ms, 1.1×–1.3× difference). On compute-heavy days, Rust pulled far ahead: **6.0×** faster on Day 9, **10.4×** on Day 12, and **16.4×** on Day 10 (27.2 ms vs. 447.0 ms). Overall mean execution time was **14.0 ms** in Rust vs. **405.2 ms** in Python (**28.9×**).
 
 | Model | Lang | 12-Day Wall | Median / Day | Mean Exec | Mean Compile | Attempts (23 parts) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -93,7 +93,7 @@ Before the 2026 contest began, I also ran a matched five-language benchmark on 3
 | C++ | 76.1 s | 79.4 s | 1 (2.7%) | 1.36 s | 29.9 ms |
 | Rust | 78.4 s | 79.3 s | 3 (8.1%) | 0.43 s | **20.4 ms** |
 
-Two results stood out:
+Three results stood out:
 
 - **Python dominated the dynamic languages** (66.1 s median vs. 68.3 s for JavaScript/Bun, winning 43.2% of days) and first-order stochastically dominated Go, C++, and Rust across all quantiles.
 - **Rust dominated the ahead-of-time compiled languages on execution speed** (20.4 ms mean vs. 23.2 ms for Go and 29.9 ms for C++), though Go was faster to generate among compiled languages.
@@ -103,7 +103,7 @@ Two results stood out:
 
 I pre-installed a full scientific stack for Python (`numpy`, `scipy`, `networkx`, `z3`, `sympy`) and eight common crates for Rust (`rustc_hash`, `itertools`, `regex`, `num`, `petgraph`, `rayon`, `pathfinding`, `good_lp`), and listed them in the prompt.
 
-In practice, the LLMs rarely needed third-party libraries because implementing the algorithms directly using standard libraries was straightforward. Across 2026, 19 of 23 Python solutions used only the standard library, and `rustc_hash` was the only external crate imported in Rust.
+In practice, the LLMs rarely needed third-party libraries because implementing the algorithms directly using standard libraries was straightforward. Across 2026, 20 of 23 Python solutions used only the standard library, and `rustc_hash` was the only external crate imported in Rust.
 
 ### Python Library Usage
 
